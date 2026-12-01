@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'screens/ana_ekran.dart';
+import 'screens/kabuk.dart';
 import 'screens/ilk_kurulum.dart';
 import 'services/bildirimler.dart';
 import 'services/senkron.dart';
@@ -35,7 +35,7 @@ class _NamazVaktiAppState extends State<NamazVaktiApp> {
       theme: tema(Brightness.light),
       darkTheme: tema(Brightness.dark),
       home: widget.store.onboarded
-          ? AnaEkran(store: widget.store)
+          ? Kabuk(store: widget.store)
           : IlkKurulum(store: widget.store, bitti: () => setState(() {})),
     );
   }

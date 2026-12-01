@@ -17,6 +17,18 @@ Diyanet İşleri Başkanlığı vakitleriyle çalışan Android namaz vakti uygu
 - İki ana ekran widget'ı: küçük (geri sayım) ve büyük (geri sayım + günün vakitleri)
 - Seyahat modu: uygulama açıldığında ve arka planda konum başka ilçeye geçtiyse vakitler güncellenir
 
+## 2. aşamada olanlar
+
+- Alt menü: Vakitler ve Takip
+- Günlük namaz kaydı (geçmiş günlere de dönülebilir) ve son 7 günün özeti.
+  Kadın kullanıcıda özel gün günleri hesaba katılmaz.
+- Geçmiş bir günün kılınmayan namazlarını tek dokunuşla kazaya ekleme
+- Kaza namazı sayaçları (beş vakit ve vitir), toplu sayı girişi
+- Oruç takibi: kaza orucu sayacı; Ramazan günlerinde "Tutamadım" seçilirse kaza orucuna eklenir
+- Vakitte otomatik sessiz: vakit girince telefon seçilen süre (10-45 dk) titreşimde kalır,
+  sonra eski haline döner. Kullanıcı bu arada sesi kendisi değiştirdiyse dokunulmaz.
+  Özel gün modunda çalışmaz.
+
 ## Bilinen eksikler
 
 - **Vakit kaynağı:** Diyanet verisini aynen veren `ezanvakti.emushaf.net` servisi kullanılıyor (gayriresmi).

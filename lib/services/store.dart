@@ -90,4 +90,41 @@ class Store {
 
   bool get seyahatModu => _p.getBool('seyahatModu') ?? false;
   set seyahatModu(bool v) => _p.setBool('seyahatModu', v);
+
+  /// Gün anahtarı ("2026-12-01") -> kılınan farzlar (Vakit adı).
+  Map<String, List<String>> get namazKaydi {
+    final s = _p.getString('namazKaydi');
+    if (s == null) return {};
+    return (jsonDecode(s) as Map<String, dynamic>)
+        .map((k, v) => MapEntry(k, (v as List).cast<String>()));
+  }
+
+  set namazKaydi(Map<String, List<String>> m) => _p.setString('namazKaydi', jsonEncode(m));
+
+  Map<String, int> get kaza {
+    final s = _p.getString('kaza');
+    if (s == null) return {};
+    return (jsonDecode(s) as Map<String, dynamic>).map((k, v) => MapEntry(k, v as int));
+  }
+
+  set kaza(Map<String, int> m) => _p.setString('kaza', jsonEncode(m));
+
+  /// Ramazan günleri: gün anahtarı -> tutuldu mu.
+  Map<String, bool> get ramazanOrucu {
+    final s = _p.getString('ramazanOrucu');
+    if (s == null) return {};
+    return (jsonDecode(s) as Map<String, dynamic>).map((k, v) => MapEntry(k, v as bool));
+  }
+
+  set ramazanOrucu(Map<String, bool> m) => _p.setString('ramazanOrucu', jsonEncode(m));
+
+  int get kazaOruc => _p.getInt('kazaOruc') ?? 0;
+  set kazaOruc(int v) => _p.setInt('kazaOruc', v < 0 ? 0 : v);
+
+  bool get otomatikSessiz => _p.getBool('otomatikSessiz') ?? false;
+  set otomatikSessiz(bool v) => _p.setBool('otomatikSessiz', v);
+
+  /// Vakit girdikten sonra telefonun titreşimde kalacağı süre (dakika).
+  int get sessizSure => _p.getInt('sessizSure') ?? 20;
+  set sessizSure(int v) => _p.setInt('sessizSure', v);
 }

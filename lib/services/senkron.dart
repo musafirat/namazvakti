@@ -6,6 +6,7 @@ import '../core/models.dart';
 import 'bildirimler.dart';
 import 'diyanet_api.dart';
 import 'konum_servisi.dart';
+import 'sessiz_servisi.dart';
 import 'store.dart';
 import 'widget_servisi.dart';
 
@@ -66,6 +67,8 @@ class Senkron {
       },
     );
     await WidgetServisi.guncelle(gunler, s.konum?.label);
+    await SessizServisi.planla(
+        days: gunler, acik: s.otomatikSessiz, ozelGun: s.ozelGunAktif);
   }
 
   /// Tam döngü: gerekirse seyahat kontrolü ve veri indirme, ardından planlama.
