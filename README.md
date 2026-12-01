@@ -44,12 +44,38 @@ Diyanet İşleri Başkanlığı vakitleriyle çalışan Android namaz vakti uygu
   harita uygulamasında açılır.
 - Cuma hutbesi: Diyanet'in hutbe sayfasını tarayıcıda açar (sayfa yapısı değişebildiği için uygulama içine çekilmiyor).
 
+## Tasarıma uyum (4. aşama)
+
+- Tasarımdaki görünüm: Manrope yazı tipi, krem zemin, koyu yeşil ve amber renkler. Açık, koyu ya da telefona göre tema
+  (Daha fazla > Temalar); widget'lar için ayrıca açık/koyu seçimi
+- Kurulum 3 adım: il/ilçe listesi ya da GPS ile konum (bugünkü imsak onayı), profil ("Belirtmek istemiyorum" dahil),
+  her izin için ayrı durum (bildirim, tam zamanlı alarm, pil kısıtlaması, konum, Rahatsız Etmeyin)
+- Ana ekran: sayaç kartında ilerleme çubuğu ve hatırlatma notu, geçmiş vakitler soluk, içinde bulunulan vakit vurgulu,
+  vaktin ayeti/hadisi krem kartta
+- Vakit bildirimleri: her vakit için açılır kart, ezan sesi önizlemesi
+- Özel gün ekranı: gün sayacı, 10 nokta, ortalama süre, geçmiş. Mod bitince Ramazan'a denk gelen günler kaza orucuna eklenir
+- Seyahat: konum değişince "Yeni konum" kartı (Tamam / önceki konumda kal), evden uzaklık, 90 km'yi aşınca öğle, ikindi
+  ve yatsı bildirimlerinde seferi notu, kayıtlı konumlar (ev, şu an, adlandırılmış)
+- Takip: bugünün namazları (Kıldım / İşaretle), son 7 gün ızgarası (vaktinde / kaza / kılınmadı / özel gün);
+  kaza kartında bu ay kılınan ve tahmini süre, kılınmayanları kendiliğinden kazaya ekleme, yıl olarak borç hesabı;
+  Ramazan için 30 günlük ızgara, kaza orucu tutulan/toplam, pazartesi-perşembe ve eyyâm-ı bîz hatırlatmaları
+- Kıble: derece, yön adı, Kâbe'ye uzaklık, tasarımdaki pusula
+- İmsakiye: ay ay gezinme, PDF olarak paylaşma
+- Zikirmatik: hazır zikirler (Sübhânallah, Elhamdülillah, Allâhu ekber, serbest), tur sayısı, ses tuşlarıyla sayma
+- Daha fazla: 12 kutucuk, bugünün hicri tarihi ve yaklaşan dini gün; Dini günler ayrı ekran
+- Widget'lar: küçük 2×2, büyük 4×2 (içinde bulunulan vakit vurgulu), ayetli 4×3; açık ve koyu
+- Kilit ekranı: "Akşam ezanına" başlıklı canlı sayaç, ilçe adı, günün altı vakti; Android 16'da üst çubuk rozetinde vakit adı
+- İnternetsiz yedek: Diyanet verisi bitip internet de yoksa vakitler Diyanet yöntemiyle telefonda yaklaşık hesaplanır
+  ve ekranda "yaklaşık" diye belirtilir
+
 ## Bilinen eksikler
 
 - **Vakit kaynağı:** Diyanet verisini aynen veren `ezanvakti.emushaf.net` servisi kullanılıyor (gayriresmi).
   Servis kapanırsa Diyanet'in resmi Awqat Salah API'sine geçilmesi gerekir.
-- **İnternetsiz yedek hesaplama yok:** Telefonda veri bitmişse ve internet yoksa vakit gösterilemez.
-- **Ezan sesi:** "Ezan sesi" modu şimdilik telefonun alarm sesini çalar. Kullanım hakkı olan bir ezan kaydı
+- **Yaklaşık hesap:** İnternetsiz yedek hesap Diyanet verisinden birkaç dakika sapabilir; internet gelince Diyanet verisi kullanılır.
+- **Kilit ekranı ilerleme çubuğu:** Android bildirimleri çubuğu kendiliğinden ilerletemediği için kilit ekranında çubuk yok, sayaç var.
+- **Ezan sesi:** Uygulamada gömülü ezan kaydı yok. Vakit bildirimleri > Ezan sesi > Değiştir ile telefondan
+  bir ses dosyası seçilebilir ve dinlenebilir; seçilmezse telefonun alarm sesi çalar. Kullanım hakkı olan bir ezan kaydı
   `android/app/src/main/res/raw/ezan.mp3` olarak eklenince bağlanacak.
 - **Ayetler:** `assets/icerik.json` içindeki ayet metinleri şimdilik anlam özetidir, Diyanet mealiyle
   değiştirilecek. Hadis kaynak numaraları kontrol edilecek.

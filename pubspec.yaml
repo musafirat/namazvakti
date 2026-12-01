@@ -49,6 +49,9 @@ dependencies:
   flutter_map: ^8.4.0
   latlong2: ^0.10.1
   url_launcher: ^6.3.3
+  adhan_dart: ^2.0.2
+  share_plus: ^13.3.1
+  pdf: ^3.13.1
 
 dev_dependencies:
   flutter_test:
@@ -74,6 +77,20 @@ flutter:
 
   assets:
     - assets/
+
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/Manrope-400.ttf
+          weight: 400
+        - asset: assets/fonts/Manrope-500.ttf
+          weight: 500
+        - asset: assets/fonts/Manrope-600.ttf
+          weight: 600
+        - asset: assets/fonts/Manrope-700.ttf
+          weight: 700
+        - asset: assets/fonts/Manrope-800.ttf
+          weight: 800
 
   # To add assets to your application, add an assets section, like this:
   # assets:

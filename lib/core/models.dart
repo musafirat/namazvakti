@@ -24,11 +24,14 @@ extension VakitAd on Vakit {
 
 /// Bir günün vakitleri. Saatler cihazın yerel saatiyle tutulur.
 class PrayerDay {
-  PrayerDay({required this.date, required this.times, required this.hijri});
+  PrayerDay({required this.date, required this.times, required this.hijri, this.yaklasik = false});
 
   final DateTime date;
   final Map<Vakit, DateTime> times;
   final String hijri;
+
+  /// true ise Diyanet verisi değil, internet yokken telefonda hesaplanmış yaklaşık vakit.
+  final bool yaklasik;
 
   bool get isRamazan => hijri.toLowerCase().contains('ramazan');
 
@@ -50,6 +53,19 @@ class PrayerDay {
   }
 }
 
+/// Diyanet'in BÜYÜK HARFLİ adlarını Türkçe kurala göre "Üsküdar" biçimine çevirir.
+String duzAd(String s) {
+  String kucuk(String c) => switch (c) { 'I' => 'ı', 'İ' => 'i', _ => c.toLowerCase() };
+  String buyuk(String c) => switch (c) { 'i' => 'İ', 'ı' => 'I', _ => c.toUpperCase() };
+  final b = StringBuffer();
+  var basta = true;
+  for (final c in s.split('')) {
+    b.write(basta ? buyuk(c) : kucuk(c));
+    basta = c == ' ' || c == '-' || c == '(' || c == '/';
+  }
+  return b.toString();
+}
+
 class Place {
   const Place(this.id, this.name);
   final int id;
@@ -64,12 +80,23 @@ class Konum {
     required this.ilceId,
     required this.sehir,
     required this.ilce,
+    this.enlem,
+    this.boylam,
   });
 
   final int ulkeId, sehirId, ilceId;
   final String sehir, ilce;
 
-  String get label => ilce == sehir ? sehir : '$ilce, $sehir';
+  /// İlçenin yaklaşık koordinatı (GPS'ten ya da adresten). İnternetsiz hesap ve mesafe için.
+  final double? enlem, boylam;
+
+  Konum koordinatla(double enlem, double boylam) => Konum(
+      ulkeId: ulkeId, sehirId: sehirId, ilceId: ilceId, sehir: sehir, ilce: ilce,
+      enlem: enlem, boylam: boylam);
+
+  String get label => ilce == sehir ? sehirAd : '$ilceAd, $sehirAd';
+  String get ilceAd => duzAd(ilce);
+  String get sehirAd => duzAd(sehir);
 
   Map<String, dynamic> toJson() => {
         'ulkeId': ulkeId,
@@ -77,6 +104,8 @@ class Konum {
         'ilceId': ilceId,
         'sehir': sehir,
         'ilce': ilce,
+        if (enlem != null) 'enlem': enlem,
+        if (boylam != null) 'boylam': boylam,
       };
 
   factory Konum.fromJson(Map<String, dynamic> j) => Konum(
@@ -85,6 +114,8 @@ class Konum {
         ilceId: j['ilceId'],
         sehir: j['sehir'],
         ilce: j['ilce'],
+        enlem: (j['enlem'] as num?)?.toDouble(),
+        boylam: (j['boylam'] as num?)?.toDouble(),
       );
 }
 
@@ -96,6 +127,13 @@ extension UyariModuAd on UyariModu {
         UyariModu.ezan: 'Ezan sesi',
         UyariModu.uyari: 'Kısa uyarı',
         UyariModu.sessiz: 'Sessiz bildirim',
+        UyariModu.kapali: 'Kapalı',
+      }[this]!;
+
+  String get kisaAd => const {
+        UyariModu.ezan: 'Ezan',
+        UyariModu.uyari: 'Kısa uyarı',
+        UyariModu.sessiz: 'Sessiz',
         UyariModu.kapali: 'Kapalı',
       }[this]!;
 }

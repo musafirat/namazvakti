@@ -140,7 +140,7 @@ class _ListeState extends State<_Liste> {
               child: ListView.builder(
                 itemCount: list.length,
                 itemBuilder: (_, i) => ListTile(
-                  title: Text(list[i].name),
+                  title: Text(duzAd(list[i].name)),
                   onTap: () => Navigator.pop(context, list[i]),
                 ),
               ),

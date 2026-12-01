@@ -2,7 +2,10 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:workmanager/workmanager.dart';
 
 import '../core/icerik.dart';
+import '../core/cami.dart' show mesafe;
+import '../core/hicri.dart';
 import '../core/models.dart';
+import '../core/takip.dart';
 import 'bildirimler.dart';
 import 'diyanet_api.dart';
 import 'konum_servisi.dart';
@@ -38,6 +41,21 @@ class Senkron {
     s.sonGuncelleme = DateTime.now();
   }
 
+  /// Elle konum değişikliği: koordinatı ekler, vakitleri indirir, yeniden planlar.
+  static Future<void> konumDegistir(Store s, Konum k) async {
+    final kk = await KonumServisi.koordinatEkle(k);
+    final eski = s.konum;
+    s.konum = kk;
+    try {
+      await vakitleriIndir(s, DiyanetApi());
+    } catch (e) {
+      s.konum = eski;
+      rethrow;
+    }
+    s.seyahatOnceki = null;
+    await planla(s);
+  }
+
   /// Seyahat modu: konum ilçe değiştirdiyse yeni ilçeye geçer. Değiştiyse true.
   static Future<bool> seyahatKontrol(Store s, DiyanetApi api, {bool arkaPlan = false}) async {
     if (!s.seyahatModu) return false;
@@ -45,7 +63,14 @@ class Senkron {
     final pos = await servis.konumAl(arkaPlan: arkaPlan);
     if (pos == null) return false;
     final yeni = await servis.enYakinIlce(pos);
-    if (yeni == null || yeni.ilceId == s.konum?.ilceId) return false;
+    if (yeni == null) return false;
+    if (yeni.ilceId == s.konum?.ilceId) {
+      s.seyahatYoksay = null;
+      return false;
+    }
+    if (yeni.ilceId == s.seyahatYoksay) return false;
+    s.seyahatOnceki ??= s.konum;
+    s.seyahatYoksay = null;
     s.konum = yeni;
     await vakitleriIndir(s, api);
     return true;
@@ -56,17 +81,25 @@ class Senkron {
     final gunler = s.gunler;
     if (gunler.isEmpty) return;
     final ic = await icerik();
+    final seferi = s.seferiHatirlatma && seferiMi(s.ev, s.konum);
     await Bildirimler.planla(
       days: gunler,
       ayarlar: s.vakitAyarlari,
       ozelGun: s.ozelGunAktif,
       geriSayim: s.geriSayimBildirimi,
+      konum: s.konum?.ilceAd,
+      ezanSesi: s.ezanSesi,
       metin: (a) {
         final m = ic.sec(a.vakit, a.time);
-        return m == null ? '${a.vakit.ad} vakti' : '${m.tur}: ${m.kisa}';
+        final not = seferi && dortRekatli.contains(a.vakit) ? 'Seferisiniz: farz 2 rekât. ' : '';
+        return m == null ? '$not${a.vakit.ad} vakti' : '$not${m.tur}: ${m.kisa}';
       },
+      ekler: s.ozelGunAktif
+          ? const []
+          : nafileHatirlatmalari(
+              now: DateTime.now(), h: HicriHesap.diyanetle(gunler), pztPer: s.nafilePztPer, eyyam: s.eyyamBiz),
     );
-    await WidgetServisi.guncelle(gunler, s.konum?.label);
+    await WidgetServisi.guncelle(gunler, s.konum, tema: s.widgetTema, icerik: ic);
     await SessizServisi.planla(
         days: gunler, acik: s.otomatikSessiz, ozelGun: s.ozelGunAktif);
   }
@@ -85,7 +118,23 @@ class Senkron {
     } catch (_) {
       // İnternet yoksa eldeki veriyle devam edilir.
     }
+    kazaIsle(s);
     await planla(s);
+  }
+
+  /// "Kılınmayanları kazaya ekle" açıksa geçmiş günleri işler.
+  static void kazaIsle(Store s) {
+    final bas = s.kazaOtomatikBas;
+    if (!s.kazaOtomatik || bas == null) return;
+    final kayit = s.namazKaydi, kaza = s.kaza;
+    final now = DateTime.now();
+    final n = otomatikKaza(
+        kayit: kayit, kaza: kaza, bas: bas, now: now, ozelGunler: s.kadin ? s.ozelGunler : const []);
+    if (n > 0) {
+      s.namazKaydi = kayit;
+      s.kaza = kaza;
+    }
+    s.kazaOtomatikBas = DateTime(now.year, now.month, now.day);
   }
 
   static const gorevAdi = 'gunluk-senkron';
@@ -99,6 +148,15 @@ class Senkron {
       existingWorkPolicy: ExistingPeriodicWorkPolicy.update,
     );
   }
+}
+
+/// Dört rekâtlı farzı olan vakitler (seferide iki kılınır).
+const dortRekatli = [Vakit.ogle, Vakit.ikindi, Vakit.yatsi];
+
+/// Ev konumundan 90 km'den uzaktaysa true (Diyanet'e göre seferilik mesafesi).
+bool seferiMi(Konum? ev, Konum? k) {
+  if (ev?.enlem == null || k?.enlem == null || ev!.ilceId == k!.ilceId) return false;
+  return mesafe(ev.enlem!, ev.boylam!, k.enlem!, k.boylam!) > 90000;
 }
 
 @pragma('vm:entry-point')
