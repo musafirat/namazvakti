@@ -241,7 +241,9 @@ class _NamazSekmesiState extends State<_NamazSekmesi> {
                     onTap: () => setState(() => _gun = g),
                     child: Padding(
                       padding: const EdgeInsets.only(bottom: 6),
-                      child: Text(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
                         g == bugun ? 'Bugün' : kisaGunAdlari[g.weekday - 1],
                         textAlign: TextAlign.center,
                         maxLines: 1,
@@ -250,6 +252,7 @@ class _NamazSekmesiState extends State<_NamazSekmesi> {
                           fontWeight: g == bugun || g == _gun ? FontWeight.w800 : FontWeight.w400,
                           color: g == bugun ? ana : r.soluk,
                         ),
+                      ),
                       ),
                     ),
                   ),

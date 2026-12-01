@@ -2,6 +2,38 @@
 
 Diyanet İşleri Başkanlığı vakitleriyle çalışan Android namaz vakti uygulaması (Flutter).
 
+## Ekran görüntüleri
+
+| Vakitler | Koyu tema | Takip | Kaza |
+|---|---|---|---|
+| <img src="docs/ekranlar/ana_ekran.png" width="200"> | <img src="docs/ekranlar/ana_ekran_koyu.png" width="200"> | <img src="docs/ekranlar/takip_namaz.png" width="200"> | <img src="docs/ekranlar/takip_kaza.png" width="200"> |
+| **Oruç** | **Vakit bildirimleri** | **Özel gün** | **Seyahat** |
+| <img src="docs/ekranlar/takip_oruc.png" width="200"> | <img src="docs/ekranlar/bildirimler.png" width="200"> | <img src="docs/ekranlar/ozel_gun.png" width="200"> | <img src="docs/ekranlar/seyahat.png" width="200"> |
+| **İmsakiye** | **Zikirmatik** | **Daha fazla** | |
+| <img src="docs/ekranlar/imsakiye.png" width="200"> | <img src="docs/ekranlar/zikirmatik.png" width="200"> | <img src="docs/ekranlar/daha_fazla.png" width="200"> | |
+
+Görüntüler örnek verilerle uygulamanın kendisinden alınır:
+`EKRAN=1 flutter test test/ekran_goruntusu_test.dart --update-goldens` komutu `docs/ekranlar/` klasörünü yeniler.
+
+## Özellikler
+
+- Diyanet vakitleri, internetsiz çalışma ve saniye saniye geri sayım
+- Her vakit için ezan sesi, kısa uyarı ya da sessiz bildirim; önceden uyarı
+- Kilit ekranında canlı sayaç ve üç ana ekran widget'ı
+- Namaz, kaza namazı ve oruç takibi
+- Özel gün modu, seyahat modu ve vakitte otomatik sessiz
+- Kıble pusulası, zikirmatik, imsakiye, hicri takvim ve dini günler
+- Tesbihat, dualar, Esmaü'l-Hüsna, yakındaki camiler
+- Açık ve koyu tema
+
+## Kurulum
+
+1. Telefondan [son sürüm](https://github.com/musafirat/namazvakti/releases/latest) sayfasını açıp `mihrabim.apk` dosyasını indirin.
+2. İndirilen dosyaya dokunun. Telefon "bilinmeyen uygulamalar" uyarısı verirse, açılan ayardan tarayıcıya
+   (ya da dosya yöneticisine) yükleme izni verin ve geri dönün.
+3. "Yükle"ye dokunun. Daha eski bir sürüm kuruluysa aynı şekilde üzerine yüklenir, ayarlar kaybolmaz.
+4. Uygulamayı açın; konumu seçin ve bildirim, tam zamanlı alarm ve pil izinlerini verin.
+
 ## 1. aşamada olanlar
 
 - İlk kurulum: kadın/erkek seçimi, GPS ile en yakın ilçe ya da elle ülke/şehir/ilçe seçimi, izinler

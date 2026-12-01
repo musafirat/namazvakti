@@ -42,10 +42,18 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           cp build/app/outputs/flutter-apk/app-release.apk mihrabim.apk
+          resim="https://github.com/${{ github.repository }}/raw/$GITHUB_SHA/docs/ekranlar"
+          cat > notlar.md <<NOT
+          Telefona kurmak için aşağıdaki \`mihrabim.apk\` dosyasını indirip açın.
+
+          <img src="$resim/ana_ekran.png" width="180"> <img src="$resim/takip_namaz.png" width="180"> <img src="$resim/bildirimler.png" width="180"> <img src="$resim/ana_ekran_koyu.png" width="180">
+          NOT
+          # Değişiklikler: önceki sürümden bu yana birleştirilen PR'lar, GitHub tarafından eklenir.
           gh release create "v0.1.${{ github.run_number }}" mihrabim.apk \
             --target "$GITHUB_SHA" \
             --title "Mihrabım 0.1.${{ github.run_number }}" \
-            --notes "main dalından otomatik derleme." \
+            --notes-file notlar.md \
+            --generate-notes \
             --latest
         env:
           GH_TOKEN: ${{ github.token }}
