@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../ui/parcalar.dart';
 import '../ui/tema.dart';
@@ -46,6 +47,11 @@ class Hakkinda extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               _Satir('Geliştiren', 'Musa FIRAT'),
               const SizedBox(height: 12),
+              InkWell(
+                onTap: () => launchUrl(Uri.parse('mailto:hi@musafirat.com')),
+                child: _Satir('E-posta', 'hi@musafirat.com', renk: ana),
+              ),
+              const SizedBox(height: 12),
               _Satir('Reklam', 'Reklamsızdır'),
               const SizedBox(height: 12),
               _Satir('Vakitler', 'Diyanet İşleri Başkanlığı'),
@@ -58,15 +64,16 @@ class Hakkinda extends StatelessWidget {
 }
 
 class _Satir extends StatelessWidget {
-  const _Satir(this.baslik, this.deger);
+  const _Satir(this.baslik, this.deger, {this.renk});
   final String baslik, deger;
+  final Color? renk;
 
   @override
   Widget build(BuildContext context) {
     final r = context.renk;
     return Row(children: [
       Expanded(child: Text(baslik, style: TextStyle(fontSize: 14, color: r.soluk))),
-      Text(deger, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: r.yazi)),
+      Text(deger, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: renk ?? r.yazi)),
     ]);
   }
 }
