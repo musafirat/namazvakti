@@ -5,6 +5,7 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../core/models.dart';
 import '../core/schedule.dart';
+import 'cihaz.dart';
 
 /// Vakit bildirimlerini ve ekran kapalıyken görünen geri sayımı planlar.
 class Bildirimler {
@@ -14,6 +15,11 @@ class Bildirimler {
   static AndroidFlutterLocalNotificationsPlugin? get _android =>
       _plugin.resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin>();
+  static IOSFlutterLocalNotificationsPlugin? get _ios =>
+      _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
+
+  /// iOS bir uygulamaya en fazla 64 planlı bildirim izni verir.
+  static const iosSiniri = 64;
 
   static const _geriSayimId = 900000;
 
@@ -29,6 +35,12 @@ class Bildirimler {
     await _plugin.initialize(
       settings: const InitializationSettings(
         android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        // İzin, kurulumdaki izin adımında istenir.
+        iOS: DarwinInitializationSettings(
+          requestAlertPermission: false,
+          requestBadgePermission: false,
+          requestSoundPermission: false,
+        ),
       ),
     );
     _hazir = true;
@@ -36,23 +48,38 @@ class Bildirimler {
 
   /// Bildirim ve tam zamanlı alarm izinlerini ister.
   static Future<void> izinIste() async {
-    await _android?.requestNotificationsPermission();
+    await bildirimIzniIste();
     if (await _android?.canScheduleExactNotifications() != true) {
       await _android?.requestExactAlarmsPermission();
     }
   }
 
-  static Future<void> bildirimIzniIste() async => _android?.requestNotificationsPermission();
+  static Future<void> bildirimIzniIste() async {
+    await _android?.requestNotificationsPermission();
+    await _ios?.requestPermissions(alert: true, sound: true);
+  }
+
   static Future<void> tamZamanliIzniIste() async => _android?.requestExactAlarmsPermission();
   static Future<bool> rahatsizEtmeyinVar() async =>
       await _android?.hasNotificationPolicyAccess() ?? false;
   static Future<void> rahatsizEtmeyinIste() async => _android?.requestNotificationPolicyAccess();
 
-  static Future<bool> bildirimIzniVar() async =>
-      await _android?.areNotificationsEnabled() ?? false;
+  static Future<bool> bildirimIzniVar() async => ios
+      ? (await _ios?.checkPermissions())?.isEnabled ?? false
+      : await _android?.areNotificationsEnabled() ?? false;
 
+  /// iOS'ta ayrı bir tam zamanlı alarm izni yok.
   static Future<bool> tamZamanliIzinVar() async =>
-      await _android?.canScheduleExactNotifications() ?? false;
+      ios || (await _android?.canScheduleExactNotifications() ?? false);
+
+  /// iOS bildirimi. Ezan sesi Library/Sounds'taki .caf dosyasının adıdır;
+  /// yoksa iOS'un varsayılan sesi çalar.
+  static DarwinNotificationDetails _iosDetay(UyariModu mod, String? ezanSesi) =>
+      switch (mod) {
+        UyariModu.ezan => DarwinNotificationDetails(sound: ezanSesi),
+        UyariModu.uyari => const DarwinNotificationDetails(),
+        _ => const DarwinNotificationDetails(presentSound: false),
+      };
 
   static AndroidNotificationDetails _detay(UyariModu mod, String body, String? ezanSesi) {
     final stil = BigTextStyleInformation(body);
@@ -139,9 +166,15 @@ class Bildirimler {
         ? AndroidScheduleMode.exactAllowWhileIdle
         : AndroidScheduleMode.inexactAllowWhileIdle;
 
-    final plan = bildirimPlani(
+    var plan = bildirimPlani(
         days: days, ayarlar: ayarlar, now: now, ozelGun: ozelGun, metin: metin)
       ..addAll(ekler);
+    if (ios) {
+      // En yakın 64 bildirim planlanır; kalanı uygulama açılınca ya da
+      // arka plan yenilemesinde sıraya girer.
+      plan.sort((a, b) => a.time.compareTo(b.time));
+      plan = plan.take(iosSiniri).toList();
+    }
     for (final b in plan) {
       await _plugin.zonedSchedule(
         id: b.id,
@@ -150,12 +183,14 @@ class Bildirimler {
         scheduledDate: tz.TZDateTime.from(b.time, tz.local),
         notificationDetails: NotificationDetails(
           android: _detay(b.mod, b.body, ezanSesi),
+          iOS: _iosDetay(b.mod, ezanSesi),
         ),
         androidScheduleMode: mode,
       );
     }
 
-    if (!geriSayim) return;
+    // iOS'ta kilit ekranında sayan sabit bildirim yok.
+    if (!geriSayim || ios) return;
     // Her vakit girdiğinde bir sonraki vakte geri sayan bildirim kendiliğinden
     // görünür ve süresi dolunca kaybolur; böylece uygulama çalışmasa da sayaç güncel kalır.
     final all = tumVakitler(days)

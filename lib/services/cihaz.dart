@@ -1,8 +1,18 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-/// Android'e özel küçük işler: pil kısıtlaması ve ses tuşları (MainActivity.kt).
+/// iPhone'da çalışıyorsa true. iOS'ta olmayan özellikler bununla gizlenir.
+bool get ios => defaultTargetPlatform == TargetPlatform.iOS;
+
+/// Cihaza özel küçük işler: pil kısıtlaması, ses tuşları ve ezan sesi
+/// (Android'de MainActivity.kt, iOS'ta AppDelegate.swift).
 class Cihaz {
   static const _kanal = MethodChannel('namaz_vakti/cihaz');
+
+  /// iOS'un kendi pusulası (derece, kuzey = 0). Android'de kullanılmaz.
+  static Stream<double> pusula() => const EventChannel('namaz_vakti/pusula')
+      .receiveBroadcastStream()
+      .map((e) => (e as num).toDouble());
   static void Function(int yon)? _sesTusu;
 
   static Future<bool> pilKisitlamasiYok() async {

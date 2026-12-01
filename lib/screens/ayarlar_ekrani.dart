@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../services/cihaz.dart';
 import '../services/senkron.dart';
 import '../services/store.dart';
 import '../ui/parcalar.dart';
@@ -137,6 +138,8 @@ class _TemaEkraniState extends State<TemaEkrani> {
               temaModu.value = temaModuCoz(v);
             },
           ),
+          // iPhone widget'ı henüz yok.
+          if (!ios) ...[
           const SizedBox(height: 24),
           Padding(padding: const EdgeInsets.only(left: 4, bottom: 10), child: Etiket('Ana ekran widget\'ları')),
           Segment<String>(
@@ -152,6 +155,7 @@ class _TemaEkraniState extends State<TemaEkrani> {
             child: Text('Widget\'ı eklemek için ana ekranda boş bir yere basılı tutup "Widget\'lar"dan Mihrabım\'ı seçin.',
                 style: TextStyle(fontSize: 12, color: r.soluk)),
           ),
+          ],
         ]),
       ),
     );

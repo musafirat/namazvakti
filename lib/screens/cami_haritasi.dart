@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../core/cami.dart';
+import '../services/cihaz.dart';
 import '../services/diyanet_api.dart';
 import '../services/konum_servisi.dart';
 
@@ -84,6 +85,12 @@ class _CamiHaritasiState extends State<CamiHaritasi> {
   }
 
   Future<void> _yolTarifi(Cami c) async {
+    if (ios) {
+      // iPhone'da Apple Haritalar açılır.
+      await launchUrl(Uri.parse('https://maps.apple.com/?ll=${c.enlem},${c.boylam}&q=${Uri.encodeComponent(c.ad)}'),
+          mode: LaunchMode.externalApplication);
+      return;
+    }
     final geo = Uri.parse('geo:${c.enlem},${c.boylam}?q=${c.enlem},${c.boylam}(${Uri.encodeComponent(c.ad)})');
     if (!await launchUrl(geo)) {
       await launchUrl(

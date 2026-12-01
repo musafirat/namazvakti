@@ -66,7 +66,7 @@ class _BildirimAyarlariState extends State<BildirimAyarlari> {
           ),
           ListTile(
             leading: const Icon(Icons.alarm),
-            title: const Text('Telefonun alarm sesi'),
+            title: Text(ios ? 'iPhone\'un bildirim sesi' : 'Telefonun alarm sesi'),
             onTap: () => Navigator.pop(context, 'alarm'),
           ),
         ]),
@@ -115,7 +115,10 @@ class _BildirimAyarlariState extends State<BildirimAyarlari> {
                 renk: r.krem,
                 child: Row(children: [
                   Expanded(
-                    child: Text('Bildirim ya da tam zamanlı alarm izni kapalı; uyarılar gelmeyebilir.',
+                    child: Text(
+                        ios
+                            ? 'Bildirim izni kapalı; uyarılar gelmeyebilir.'
+                            : 'Bildirim ya da tam zamanlı alarm izni kapalı; uyarılar gelmeyebilir.',
                         style: TextStyle(fontSize: 14, color: r.kremYazi)),
                   ),
                   TextButton(
@@ -165,6 +168,14 @@ class _BildirimAyarlariState extends State<BildirimAyarlari> {
                       ),
                     ),
             ),
+          if (ios)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 6, 4, 0),
+              child: Text('iPhone\'da bildirim sesi en fazla 30 saniye çalar; seçilen ezanın başı kullanılır.',
+                  style: TextStyle(fontSize: 12, color: r.soluk)),
+            ),
+          // iOS kilit ekranı sayacına ve telefonu sessize almaya izin vermiyor.
+          if (!ios) ...[
           const SizedBox(height: 6),
           Kutu(
             padding: const EdgeInsets.symmetric(vertical: 6),
@@ -200,6 +211,7 @@ class _BildirimAyarlariState extends State<BildirimAyarlari> {
                 ),
             ]),
           ),
+          ],
           if (s.kadin)
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 12, 4, 0),

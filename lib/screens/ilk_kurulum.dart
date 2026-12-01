@@ -523,8 +523,8 @@ class _IzinAdimiState extends State<_IzinAdimi> with WidgetsBindingObserver {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Expanded(
         child: ListView(children: [
-          const _Baslik(3, 'Ezanı kaçırmamanız için',
-              'Android\'in birkaç izni gerekiyor. Her birinin ne işe yaradığı altında yazıyor.'),
+          _Baslik(3, 'Ezanı kaçırmamanız için',
+              '${ios ? 'iPhone\'un' : 'Android\'in'} birkaç izni gerekiyor. Her birinin ne işe yaradığı altında yazıyor.'),
           const SizedBox(height: 22),
           _IzinSatiri(
               ikon: Icons.notifications_none,
@@ -532,13 +532,14 @@ class _IzinAdimiState extends State<_IzinAdimi> with WidgetsBindingObserver {
               alt: 'Ezan ve hatırlatma bildirimi',
               verildi: _bildirim,
               iste: () => _iste(Bildirimler.bildirimIzniIste)),
-          _IzinSatiri(
+          // iOS'ta tam zamanlı alarm, pil ve Rahatsız Etmeyin izinleri yok.
+          if (!ios) _IzinSatiri(
               ikon: Icons.alarm,
               baslik: 'Tam zamanlı alarm',
               alt: 'Ezan tam vaktinde çalsın',
               verildi: _alarm,
               iste: () => _iste(Bildirimler.tamZamanliIzniIste)),
-          _IzinSatiri(
+          if (!ios) _IzinSatiri(
               ikon: Icons.battery_charging_full,
               baslik: 'Pil kısıtlaması yok',
               alt: 'Telefon uyurken de çalışsın',
@@ -550,7 +551,7 @@ class _IzinAdimiState extends State<_IzinAdimi> with WidgetsBindingObserver {
               alt: 'Seyahat modu ve kıble için',
               verildi: _konum,
               iste: () => _iste(() async => Geolocator.requestPermission())),
-          _IzinSatiri(
+          if (!ios) _IzinSatiri(
               ikon: Icons.do_not_disturb_on_outlined,
               baslik: 'Rahatsız Etmeyin erişimi',
               alt: 'İsteğe bağlı · vakitte otomatik sessiz',
