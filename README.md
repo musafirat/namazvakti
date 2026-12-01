@@ -74,7 +74,8 @@ Diyanet İşleri Başkanlığı vakitleriyle çalışan Android namaz vakti uygu
   Servis kapanırsa Diyanet'in resmi Awqat Salah API'sine geçilmesi gerekir.
 - **Yaklaşık hesap:** İnternetsiz yedek hesap Diyanet verisinden birkaç dakika sapabilir; internet gelince Diyanet verisi kullanılır.
 - **Kilit ekranı ilerleme çubuğu:** Android bildirimleri çubuğu kendiliğinden ilerletemediği için kilit ekranında çubuk yok, sayaç var.
-- **Ezan sesi:** "Ezan sesi" modu ve önizleme şimdilik telefonun alarm sesini çalar. Kullanım hakkı olan bir ezan kaydı
+- **Ezan sesi:** Uygulamada gömülü ezan kaydı yok. Vakit bildirimleri > Ezan sesi > Değiştir ile telefondan
+  bir ses dosyası seçilebilir ve dinlenebilir; seçilmezse telefonun alarm sesi çalar. Kullanım hakkı olan bir ezan kaydı
   `android/app/src/main/res/raw/ezan.mp3` olarak eklenince bağlanacak.
 - **Ayetler:** `assets/icerik.json` içindeki ayet metinleri şimdilik anlam özetidir, Diyanet mealiyle
   değiştirilecek. Hadis kaynak numaraları kontrol edilecek.

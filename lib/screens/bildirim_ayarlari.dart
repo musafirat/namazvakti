@@ -44,6 +44,45 @@ class _BildirimAyarlariState extends State<BildirimAyarlari> {
     await Senkron.planla(s);
   }
 
+  Future<void> _sesSec() async {
+    final secim = await showModalBottomSheet<String>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          ListTile(
+            leading: const Icon(Icons.library_music_outlined),
+            title: const Text('Telefondan ses dosyası seç'),
+            onTap: () => Navigator.pop(context, 'sec'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.alarm),
+            title: const Text('Telefonun alarm sesi'),
+            onTap: () => Navigator.pop(context, 'alarm'),
+          ),
+        ]),
+      ),
+    );
+    if (secim == 'alarm') {
+      s.ezanSesiKaydet(null, null);
+    } else if (secim == 'sec') {
+      try {
+        final ses = await Cihaz.sesSec();
+        if (ses == null) return;
+        s.ezanSesiKaydet(ses.$1, ses.$2);
+      } catch (_) {
+        if (mounted) {
+          ScaffoldMessenger.of(context)
+              .showSnackBar(const SnackBar(content: Text('Ses dosyası açılamadı.')));
+        }
+        return;
+      }
+    } else {
+      return;
+    }
+    setState(() {});
+    await Senkron.planla(s);
+  }
+
   String _ozet(VakitAyari a) => a.mod == UyariModu.kapali
       ? 'Kapalı'
       : '${a.mod.kisaAd} · ${a.oncedenDk == 0 ? 'hatırlatma kapalı' : '${a.oncedenDk} dk önce hatırlat'}';
@@ -87,6 +126,9 @@ class _BildirimAyarlariState extends State<BildirimAyarlari> {
                       ayar: ayarlar[v]!,
                       kapat: () => setState(() => _acik = null),
                       degisti: (a) => _kaydet(v, a),
+                      sesAd: s.ezanSesiAd,
+                      sesUri: s.ezanSesi,
+                      sesSec: _sesSec,
                     )
                   : Material(
                       color: r.kart,
@@ -159,7 +201,17 @@ class _BildirimAyarlariState extends State<BildirimAyarlari> {
 }
 
 class _AcikKart extends StatelessWidget {
-  const _AcikKart({required this.vakit, required this.ayar, required this.kapat, required this.degisti});
+  const _AcikKart({
+    required this.vakit,
+    required this.ayar,
+    required this.kapat,
+    required this.degisti,
+    required this.sesAd,
+    required this.sesUri,
+    required this.sesSec,
+  });
+  final String? sesAd, sesUri;
+  final VoidCallback sesSec;
   final Vakit vakit;
   final VakitAyari ayar;
   final VoidCallback kapat;
@@ -210,19 +262,26 @@ class _AcikKart extends StatelessWidget {
           const SizedBox(height: 10),
           Row(children: [
             Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('Ezan sesi', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: r.yazi)),
-                const SizedBox(height: 2),
-                Text('Şimdilik telefonun alarm sesi', style: TextStyle(fontSize: 13, color: r.soluk)),
-              ]),
+              child: InkWell(
+                onTap: sesSec,
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('Ezan sesi', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: r.yazi)),
+                  const SizedBox(height: 2),
+                  Text(sesAd ?? 'Telefonun alarm sesi',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 13, color: r.soluk)),
+                ]),
+              ),
             ),
+            TextButton(onPressed: sesSec, child: const Text('Değiştir')),
             IconButton.filledTonal(
               tooltip: 'Ezan sesini dinle',
               style: IconButton.styleFrom(
                   backgroundColor: r.acikYesil,
                   foregroundColor: Theme.of(context).colorScheme.primary,
                   fixedSize: const Size(44, 44)),
-              onPressed: Cihaz.sesCal,
+              onPressed: () => Cihaz.sesCal(sesUri),
               icon: const Icon(Icons.play_arrow_rounded),
             ),
           ]),

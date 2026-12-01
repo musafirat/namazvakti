@@ -209,6 +209,14 @@ class Store {
   /// "Önceki konumda kal" denilen ilçe; GPS bu ilçeyi gösterdikçe konum değiştirilmez.
   int? get seyahatYoksay => _p.getInt('seyahatYoksay');
   set seyahatYoksay(int? v) => v == null ? _p.remove('seyahatYoksay') : _p.setInt('seyahatYoksay', v);
+
+  /// Kullanıcının telefondan seçtiği ezan sesi (content:// adresi) ve adı. null: alarm sesi.
+  String? get ezanSesi => _p.getString('ezanSesi');
+  String? get ezanSesiAd => _p.getString('ezanSesiAd');
+  void ezanSesiKaydet(String? uri, String? ad) {
+    uri == null ? _p.remove('ezanSesi') : _p.setString('ezanSesi', uri);
+    ad == null ? _p.remove('ezanSesiAd') : _p.setString('ezanSesiAd', ad);
+  }
 }
 
 /// Diyanet verisi 7 günden azına yetiyorsa eksik günleri yaklaşık hesapla tamamlar

@@ -15,8 +15,15 @@ class Cihaz {
 
   static Future<void> pilIzniIste() => _kanal.invokeMethod('pilIzniIste');
 
-  /// Ezan sesinin önizlemesi (şimdilik telefonun alarm sesi), 8 sn çalar.
-  static Future<void> sesCal() => _kanal.invokeMethod('sesCal');
+  /// Ezan sesinin önizlemesi, 8 sn çalar. [uri] yoksa telefonun alarm sesi.
+  static Future<void> sesCal([String? uri]) => _kanal.invokeMethod('sesCal', uri);
+
+  /// Telefondan ses dosyası seçtirir; uygulamaya kopyalar. Vazgeçilirse null.
+  static Future<(String uri, String ad)?> sesSec() async {
+    final m = await _kanal.invokeMapMethod<String, String>('sesSec');
+    if (m == null) return null;
+    return (m['uri']!, m['ad']!);
+  }
   static Future<void> sesDur() => _kanal.invokeMethod('sesDur');
 
   /// [dinle] null değilse ses tuşları ses yerine bu fonksiyonu çağırır (+1 / -1).

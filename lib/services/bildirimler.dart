@@ -54,11 +54,13 @@ class Bildirimler {
   static Future<bool> tamZamanliIzinVar() async =>
       await _android?.canScheduleExactNotifications() ?? false;
 
-  static AndroidNotificationDetails _detay(UyariModu mod, String body) {
+  static AndroidNotificationDetails _detay(UyariModu mod, String body, String? ezanSesi) {
     final stil = BigTextStyleInformation(body);
     return switch (mod) {
+        // Kanal sesi sonradan değişmediği için her ses kendi kanalını kullanır.
         UyariModu.ezan => AndroidNotificationDetails(
-            'ezan', 'Ezan',
+            ezanSesi == null ? 'ezan' : 'ezan_${ezanSesi.hashCode.toUnsigned(32)}', 'Ezan',
+            sound: ezanSesi == null ? null : UriAndroidNotificationSound(ezanSesi),
             channelDescription: 'Vakit girince ezan sesiyle uyarır',
             importance: Importance.max,
             priority: Priority.high,
@@ -126,6 +128,7 @@ class Bildirimler {
     required bool ozelGun,
     required bool geriSayim,
     String? konum,
+    String? ezanSesi,
     required String Function(VakitAni) metin,
     List<PlanliBildirim> ekler = const [],
   }) async {
@@ -146,7 +149,7 @@ class Bildirimler {
         body: b.body,
         scheduledDate: tz.TZDateTime.from(b.time, tz.local),
         notificationDetails: NotificationDetails(
-          android: _detay(b.mod, b.body),
+          android: _detay(b.mod, b.body, ezanSesi),
         ),
         androidScheduleMode: mode,
       );

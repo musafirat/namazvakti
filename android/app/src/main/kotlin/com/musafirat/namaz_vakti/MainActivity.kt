@@ -6,11 +6,16 @@ import android.media.Ringtone
 import android.media.RingtoneManager
 import android.net.Uri
 import android.os.PowerManager
+import android.provider.OpenableColumns
 import android.provider.Settings
 import android.view.KeyEvent
+import java.io.File
+import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+
+private const val SES_SEC = 4711
 
 class MainActivity : FlutterActivity() {
     private var cihaz: MethodChannel? = null
@@ -41,9 +46,19 @@ class MainActivity : FlutterActivity() {
                         pilIzniIste()
                         result.success(null)
                     }
+                    "sesSec" -> {
+                        bekleyenSecim?.success(null)
+                        bekleyenSecim = result
+                        val i = Intent(Intent.ACTION_OPEN_DOCUMENT)
+                            .addCategory(Intent.CATEGORY_OPENABLE)
+                            .setType("audio/*")
+                        startActivityForResult(i, SES_SEC)
+                    }
                     "sesCal" -> {
                         sesDur()
-                        val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+                        val secili = call.arguments as? String
+                        val uri = secili?.let { Uri.parse(it) }
+                            ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
                             ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
                         zil = RingtoneManager.getRingtone(this@MainActivity, uri)?.apply { play() }
                         // Önizleme: 8 saniye sonra kendiliğinden susar.
@@ -65,6 +80,43 @@ class MainActivity : FlutterActivity() {
     }
 
     private var zil: Ringtone? = null
+    private var bekleyenSecim: MethodChannel.Result? = null
+
+    /**
+     * Seçilen ses dosyasını uygulamanın kendi klasörüne kopyalar ve bildirim sisteminin
+     * okuyabileceği bir content:// adresi döndürür: {uri, ad}.
+     */
+    @Deprecated("FlutterActivity bu yöntemi kullanıyor")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != SES_SEC) return
+        val sonuc = bekleyenSecim ?: return
+        bekleyenSecim = null
+        val kaynak = data?.data
+        if (resultCode != RESULT_OK || kaynak == null) {
+            sonuc.success(null)
+            return
+        }
+        try {
+            var ad = "Seçilen ses"
+            contentResolver.query(kaynak, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
+                if (it.moveToFirst()) ad = it.getString(0) ?: ad
+            }
+            val klasor = File(filesDir, "sesler").apply { mkdirs() }
+            klasor.listFiles()?.forEach { it.delete() }
+            val uzanti = ad.substringAfterLast('.', "mp3").take(5)
+            val hedef = File(klasor, "ezan_${System.currentTimeMillis()}.$uzanti")
+            contentResolver.openInputStream(kaynak)!!.use { g -> hedef.outputStream().use { g.copyTo(it) } }
+            val uri = FileProvider.getUriForFile(this, "$packageName.sesler", hedef)
+            // Bildirim sesini sistem çalar; okuma izni verilir.
+            for (p in listOf("com.android.systemui", "android")) {
+                grantUriPermission(p, uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            sonuc.success(mapOf("uri" to uri.toString(), "ad" to ad.substringBeforeLast('.')))
+        } catch (e: Exception) {
+            sonuc.error("ses", e.message, null)
+        }
+    }
 
     private fun sesDur() {
         zil?.stop()

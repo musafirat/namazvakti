@@ -88,6 +88,7 @@ class Senkron {
       ozelGun: s.ozelGunAktif,
       geriSayim: s.geriSayimBildirimi,
       konum: s.konum?.ilceAd,
+      ezanSesi: s.ezanSesi,
       metin: (a) {
         final m = ic.sec(a.vakit, a.time);
         final not = seferi && dortRekatli.contains(a.vakit) ? 'Seferisiniz: farz 2 rekât. ' : '';
