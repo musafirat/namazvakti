@@ -2,9 +2,17 @@ name: APK
 
 on:
   push:
-    branches: [main, faz-1]
+    branches: [main]
   pull_request:
   workflow_dispatch:
+
+# Aynı daldaki eski derleme yenisi gelince iptal edilir.
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -28,3 +36,16 @@ jobs:
         with:
           name: mihrabim-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+      # main'e her gönderimde yeni bir sürüm açılır ve APK'ya eklenir.
+      # En yenisi her zaman releases/latest adresindedir.
+      - name: Sürümü yayınla
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk mihrabim.apk
+          gh release create "v0.1.${{ github.run_number }}" mihrabim.apk \
+            --target "$GITHUB_SHA" \
+            --title "Mihrabım 0.1.${{ github.run_number }}" \
+            --notes "main dalından otomatik derleme." \
+            --latest
+        env:
+          GH_TOKEN: ${{ github.token }}

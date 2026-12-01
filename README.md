@@ -29,6 +29,21 @@ Diyanet İşleri Başkanlığı vakitleriyle çalışan Android namaz vakti uygu
   sonra eski haline döner. Kullanıcı bu arada sesi kendisi değiştirdiyse dokunulmaz.
   Özel gün modunda çalışmaz.
 
+## 3. aşamada olanlar (ilk kısım)
+
+- Alt menü: Vakitler, Takip, Kıble, Daha fazla
+- Kıble pusulası: GPS konumundan kıble açısı, telefon sensörleriyle eğime göre düzeltilmiş pusula,
+  kıbleye dönünce titreşim. Manyetik sapma (Türkiye'de ~5-6°) şimdilik düzeltilmiyor.
+- Zikirmatik: 33/99/100/hedefsiz, tur sayacı, toplam
+- İmsakiye: telefondaki ~30 günlük vakit tablosu, Ramazan'da başlık değişir
+- Hicri takvim: miladi ay görünümünde hicri günler, yaklaşan dini günler ve kandiller.
+  Ümmü'l-Kura takvimi temel alınır, Diyanet verisiyle gün farkı otomatik düzeltilir.
+- Namaz sonrası tesbihat (adım adım, 33'lük sayaçlarla), dualar (okunuş ve anlam), Esmaü'l-Hüsna (99 isim ve anlamları).
+  Metinler `assets/esma.json` ve `assets/dualar.json` içinde; kontrol edilecek.
+- Yakındaki camiler: 3 km içindeki camiler OpenStreetMap haritasında ve mesafeye göre listede; dokununca
+  harita uygulamasında açılır.
+- Cuma hutbesi: Diyanet'in hutbe sayfasını tarayıcıda açar (sayfa yapısı değişebildiği için uygulama içine çekilmiyor).
+
 ## Bilinen eksikler
 
 - **Vakit kaynağı:** Diyanet verisini aynen veren `ezanvakti.emushaf.net` servisi kullanılıyor (gayriresmi).
@@ -50,3 +65,5 @@ flutter build apk --release
 ```
 
 Her push'ta GitHub Actions APK'yı derler; dosya Actions sayfasında `mihrabim-apk` olarak indirilebilir.
+`main` dalına her gönderimde APK ayrıca [son sürüm](https://github.com/musafirat/namazvakti/releases/latest)
+sayfasına `mihrabim.apk` olarak konur.

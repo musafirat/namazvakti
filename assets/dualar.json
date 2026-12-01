@@ -1,0 +1,72 @@
+{
+ "_not": "Okunuşlar Türkçe harflerle yazılmıştır; Diyanet ilmihaliyle karşılaştırılıp kontrol edilecek.",
+ "dualar": [
+  {
+   "ad": "Sübhâneke",
+   "okunus": "Sübhânekellâhümme ve bi hamdik ve tebârakesmük ve teâlâ ceddük (ve celle senâük) ve lâ ilâhe ğayrük.",
+   "anlam": "Allah'ım! Sen eksik sıfatlardan uzaksın. Seni daima böyle tenzih eder ve överim. Senin adın mübarektir. Varlığın her şeyden üstündür. (Senin övgün yücedir.) Senden başka ilah yoktur."
+  },
+  {
+   "ad": "Ettehiyyâtü",
+   "okunus": "Ettehiyyâtü lillâhi vessalevâtü vettayyibât. Esselâmü aleyke eyyühen-nebiyyü ve rahmetullâhi ve berakâtüh. Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn. Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve rasûlüh.",
+   "anlam": "Dil, beden ve mal ile yapılan bütün ibadetler Allah'adır. Ey Peygamber! Allah'ın selamı, rahmeti ve bereketi senin üzerine olsun. Selam bizim üzerimize ve Allah'ın salih kulları üzerine olsun. Şahitlik ederim ki Allah'tan başka ilah yoktur. Yine şahitlik ederim ki Muhammed O'nun kulu ve elçisidir."
+  },
+  {
+   "ad": "Allâhümme Salli",
+   "okunus": "Allâhümme salli alâ Muhammedin ve alâ âli Muhammed. Kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm. İnneke hamîdün mecîd.",
+   "anlam": "Allah'ım! Muhammed'e ve ailesine rahmet eyle; İbrahim'e ve ailesine rahmet ettiğin gibi. Şüphesiz sen övülmeye layıksın, şanı yücesin."
+  },
+  {
+   "ad": "Allâhümme Bârik",
+   "okunus": "Allâhümme bârik alâ Muhammedin ve alâ âli Muhammed. Kemâ bârakte alâ İbrâhîme ve alâ âli İbrâhîm. İnneke hamîdün mecîd.",
+   "anlam": "Allah'ım! Muhammed'e ve ailesine bereket ver; İbrahim'e ve ailesine bereket verdiğin gibi. Şüphesiz sen övülmeye layıksın, şanı yücesin."
+  },
+  {
+   "ad": "Rabbenâ Âtinâ",
+   "okunus": "Rabbenâ âtinâ fid-dünyâ haseneten ve fil-âhirati haseneten ve kınâ azâben-nâr.",
+   "anlam": "Rabbimiz! Bize dünyada iyilik ver, ahirette de iyilik ver ve bizi cehennem azabından koru. (Bakara 2:201)"
+  },
+  {
+   "ad": "Rabbenağfirlî",
+   "okunus": "Rabbenağfirlî ve li vâlideyye ve lil-mü'minîne yevme yekûmül-hisâb.",
+   "anlam": "Rabbimiz! Hesap gününde beni, anamı babamı ve bütün müminleri bağışla. (İbrâhîm 14:41)"
+  }
+ ],
+ "tesbihat": [
+  {
+   "ad": "Selamdan sonra",
+   "okunus": "Allâhümme entes-selâmü ve minkes-selâm, tebârakte yâ zel-celâli vel-ikrâm.",
+   "sayi": 1
+  },
+  {
+   "ad": "Âyetü'l-Kürsî",
+   "okunus": "Bakara suresi 255. ayet okunur.",
+   "sayi": 1
+  },
+  {
+   "ad": "Sübhânallah",
+   "okunus": "Sübhânallah",
+   "sayi": 33
+  },
+  {
+   "ad": "Elhamdülillah",
+   "okunus": "Elhamdülillâh",
+   "sayi": 33
+  },
+  {
+   "ad": "Allâhu Ekber",
+   "okunus": "Allâhu ekber",
+   "sayi": 33
+  },
+  {
+   "ad": "Tevhid",
+   "okunus": "Lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehül-mülkü ve lehül-hamdü ve hüve alâ külli şey'in kadîr.",
+   "sayi": 1
+  },
+  {
+   "ad": "Dua",
+   "okunus": "Eller kaldırılarak dua edilir.",
+   "sayi": 1
+  }
+ ]
+}
