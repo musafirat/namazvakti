@@ -45,7 +45,7 @@ class MainActivity : FlutterActivity() {
                         sesDur()
                         val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
                             ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
-                        zil = RingtoneManager.getRingtone(this, uri)?.apply { play() }
+                        zil = RingtoneManager.getRingtone(this@MainActivity, uri)?.apply { play() }
                         // Önizleme: 8 saniye sonra kendiliğinden susar.
                         window.decorView.postDelayed({ sesDur() }, 8000)
                         result.success(null)
