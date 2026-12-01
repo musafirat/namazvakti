@@ -40,6 +40,9 @@ Diyanet İşleri Başkanlığı vakitleriyle çalışan Android namaz vakti uygu
   Ümmü'l-Kura takvimi temel alınır, Diyanet verisiyle gün farkı otomatik düzeltilir.
 - Namaz sonrası tesbihat (adım adım, 33'lük sayaçlarla), dualar (okunuş ve anlam), Esmaü'l-Hüsna (99 isim ve anlamları).
   Metinler `assets/esma.json` ve `assets/dualar.json` içinde; kontrol edilecek.
+- Yakındaki camiler: 3 km içindeki camiler OpenStreetMap haritasında ve mesafeye göre listede; dokununca
+  harita uygulamasında açılır.
+- Cuma hutbesi: Diyanet'in hutbe sayfasını tarayıcıda açar (sayfa yapısı değişebildiği için uygulama içine çekilmiyor).
 
 ## Bilinen eksikler
 
