@@ -1,4 +1,4 @@
-# Namaz Vakti
+# Mihrabım
 
 Diyanet İşleri Başkanlığı vakitleriyle çalışan Android namaz vakti uygulaması (Flutter).
 
@@ -49,4 +49,4 @@ flutter test
 flutter build apk --release
 ```
 
-Her push'ta GitHub Actions APK'yı derler; dosya Actions sayfasında `namaz-vakti-apk` olarak indirilebilir.
+Her push'ta GitHub Actions APK'yı derler; dosya Actions sayfasında `mihrabim-apk` olarak indirilebilir.

@@ -53,7 +53,7 @@ class _IlkKurulumState extends State<IlkKurulum> {
     final t = Theme.of(context).textTheme;
     final adimlar = [
       _Adim(
-        baslik: 'Hoş geldiniz',
+        baslik: 'Mihrabım\'a hoş geldiniz',
         aciklama: 'Uygulamayı size göre ayarlayabilmemiz için seçin. '
             'Kadın kullanıcılar için özel gün modu ve takibi açılır.',
         icerik: RadioGroup<String>(

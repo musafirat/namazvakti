@@ -30,7 +30,7 @@ class _NamazVaktiAppState extends State<NamazVaktiApp> {
               seedColor: const Color(0xFF0F766E), brightness: b),
         );
     return MaterialApp(
-      title: 'Namaz Vakti',
+      title: 'Mihrabım',
       debugShowCheckedModeBanner: false,
       theme: tema(Brightness.light),
       darkTheme: tema(Brightness.dark),

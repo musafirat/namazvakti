@@ -69,7 +69,7 @@ class _AnaEkranState extends State<AnaEkran> with WidgetsBindingObserver {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(s.konum?.label ?? 'Namaz Vakti'),
+        title: Text(s.konum?.label ?? 'Mihrabım'),
         actions: [
           if (s.kadin)
             IconButton(
