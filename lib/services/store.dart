@@ -205,6 +205,10 @@ class Store {
   int get kazaOrucTutulan => _p.getInt('kazaOrucTutulan') ?? 0;
   set kazaOrucTutulan(int v) => _p.setInt('kazaOrucTutulan', v < 0 ? 0 : v);
 
+  /// Perşembe akşamı Yâsîn, cuma sabahı Kehf hatırlatması.
+  bool get cumaSureleri => _p.getBool('cumaSureleri') ?? true;
+  set cumaSureleri(bool v) => _p.setBool('cumaSureleri', v);
+
   bool get nafilePztPer => _p.getBool('nafilePztPer') ?? false;
   set nafilePztPer(bool v) => _p.setBool('nafilePztPer', v);
 

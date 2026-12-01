@@ -11,6 +11,8 @@ Diyanet İşleri Başkanlığı vakitleriyle çalışan Android namaz vakti uygu
 | <img src="docs/ekranlar/takip_oruc.png" width="200"> | <img src="docs/ekranlar/bildirimler.png" width="200"> | <img src="docs/ekranlar/ozel_gun.png" width="200"> | <img src="docs/ekranlar/seyahat.png" width="200"> |
 | **İmsakiye** | **Zikirmatik** | **Daha fazla** | **Hakkında** |
 | <img src="docs/ekranlar/imsakiye.png" width="200"> | <img src="docs/ekranlar/zikirmatik.png" width="200"> | <img src="docs/ekranlar/daha_fazla.png" width="200"> | <img src="docs/ekranlar/hakkinda.png" width="200"> |
+| **Sureler** | **Yâsîn** | | |
+| <img src="docs/ekranlar/sureler.png" width="200"> | <img src="docs/ekranlar/sure_yasin.png" width="200"> | | |
 
 Görüntüler örnek verilerle uygulamanın kendisinden alınır:
 `EKRAN=1 flutter test test/ekran_goruntusu_test.dart --update-goldens` komutu `docs/ekranlar/` klasörünü yeniler.
@@ -18,13 +20,14 @@ Görüntüler örnek verilerle uygulamanın kendisinden alınır:
 ## Özellikler
 
 - Diyanet vakitleri, internetsiz çalışma ve saniye saniye geri sayım
-- Her vakit için ezan sesi, kısa uyarı ya da sessiz bildirim; önceden uyarı
+- Her vakit için iki uyarı: vaktinde ve vaktinden önce (5-45 dk); ikisinde de ses, kısa uyarı ya da sessiz seçilebilir
 - Kilit ekranında canlı sayaç ve üç ana ekran widget'ı
 - Namaz, kaza namazı ve oruç takibi
 - Özel gün modu (ekranlarda "Mod-D"; adı Ayarlar'dan değiştirilebilir), seyahat modu ve vakitte otomatik sessiz
-- Ezan sesi: uygulamayla gelen "Dergâh eşiği", telefondan seçilen bir ses ya da telefonun alarm sesi
+- Ses galerisi: Dergâh eşiği, Bip bip, Ding dong, Çan, Üç nota; ayrıca telefondan seçilen bir ses ya da telefonun alarm sesi
+- Sık okunan sureler (Fâtiha, Yâsîn, Kehf, Mülk, Nebe, Rahmân, Vâkıa, namaz sureleri...) Arapça metin ve Diyanet mealiyle; perşembe akşamı ve cuma sabahı hatırlatma
 - Kıble pusulası, zikirmatik, imsakiye, hicri takvim ve dini günler
-- Tesbihat, dualar, Esmaü'l-Hüsna, yakındaki camiler
+- Tesbihat, namaz duaları (kunut dahil) okunuş ve anlamlarıyla, Esmaü'l-Hüsna, yakındaki camiler
 - Açık ve koyu tema
 - Reklamsızdır. Musa FIRAT tarafından Allah rızası için yapılmıştır.
 
@@ -81,7 +84,7 @@ Görüntüler örnek verilerle uygulamanın kendisinden alınır:
 ## Tasarıma uyum (4. aşama)
 
 - Tasarımdaki görünüm: Manrope yazı tipi, krem zemin, koyu yeşil ve amber renkler. Açık, koyu ya da telefona göre tema
-  (Daha fazla > Temalar); widget'lar için ayrıca açık/koyu seçimi
+  (Ayarlar > Temalar); widget'lar için ayrıca açık/koyu seçimi
 - Kurulum 3 adım: il/ilçe listesi ya da GPS ile konum (bugünkü imsak onayı), profil ("Belirtmek istemiyorum" dahil),
   her izin için ayrı durum (bildirim, tam zamanlı alarm, pil kısıtlaması, konum, Rahatsız Etmeyin)
 - Ana ekran: sayaç kartında ilerleme çubuğu ve hatırlatma notu, geçmiş vakitler soluk, içinde bulunulan vakit vurgulu,

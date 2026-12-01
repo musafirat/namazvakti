@@ -8,9 +8,17 @@ import '../services/store.dart';
 import '../ui/parcalar.dart';
 import '../ui/tema.dart';
 
-/// Uygulamayla gelen ses (res/raw/dergah.mp3).
-const dergahUri = 'android.resource://com.musafirat.namaz_vakti/raw/dergah';
+/// Uygulamayla gelen sesler (android/app/src/main/res/raw).
+const _raw = 'android.resource://com.musafirat.namaz_vakti/raw';
+const dergahUri = '$_raw/dergah';
 const dergahAd = 'Dergâh eşiği';
+const sesGalerisi = [
+  (dergahUri, dergahAd),
+  ('$_raw/bip', 'Bip bip'),
+  ('$_raw/dingdong', 'Ding dong'),
+  ('$_raw/can', 'Çan'),
+  ('$_raw/ucnota', 'Üç nota'),
+];
 
 /// Vakit bildirimleri: her vakit için açılır kart.
 class BildirimAyarlari extends StatefulWidget {
@@ -48,39 +56,48 @@ class _BildirimAyarlariState extends State<BildirimAyarlari> {
     await Senkron.planla(s);
   }
 
-  Future<void> _sesSec() async {
-    final secim = await showModalBottomSheet<String>(
+  /// [v] vaktinin vakit ([onceden] false) ya da önceden uyarısı için ses seçtirir.
+  Future<void> _sesSec(Vakit v, bool onceden) async {
+    final secim = await showModalBottomSheet<(String?, String?)>(
       context: context,
+      isScrollControlled: true,
       builder: (context) => SafeArea(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          ListTile(
-            leading: const Icon(Icons.library_music_outlined),
-            title: const Text('Telefondan ses dosyası seç'),
-            onTap: () => Navigator.pop(context, 'sec'),
-          ),
-          ListTile(
-            leading: const Icon(Icons.music_note_outlined),
-            title: const Text(dergahAd),
-            subtitle: const Text('Uygulamayla gelen ses'),
-            onTap: () => Navigator.pop(context, 'dergah'),
-          ),
-          ListTile(
-            leading: const Icon(Icons.alarm),
-            title: Text(ios ? 'iPhone\'un bildirim sesi' : 'Telefonun alarm sesi'),
-            onTap: () => Navigator.pop(context, 'alarm'),
-          ),
-        ]),
+        child: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            if (!ios)
+              for (final (uri, ad) in sesGalerisi)
+                ListTile(
+                  leading: const Icon(Icons.music_note_outlined),
+                  title: Text(ad),
+                  trailing: IconButton(
+                    tooltip: 'Dinle',
+                    icon: const Icon(Icons.play_arrow_rounded),
+                    onPressed: () => Cihaz.sesCal(uri).catchError((_) {}),
+                  ),
+                  onTap: () => Navigator.pop(context, (uri, ad)),
+                ),
+            ListTile(
+              leading: const Icon(Icons.alarm),
+              title: Text(ios ? 'iPhone\'un bildirim sesi' : 'Telefonun alarm sesi'),
+              onTap: () => Navigator.pop(context, (null, null)),
+            ),
+            ListTile(
+              leading: const Icon(Icons.library_music_outlined),
+              title: const Text('Telefondan ses dosyası seç'),
+              onTap: () => Navigator.pop(context, ('sec', null)),
+            ),
+          ]),
+        ),
       ),
     );
-    if (secim == 'alarm') {
-      s.ezanSesiKaydet(null, null);
-    } else if (secim == 'dergah') {
-      s.ezanSesiKaydet(dergahUri, dergahAd);
-    } else if (secim == 'sec') {
+    Cihaz.sesDur().ignore();
+    if (secim == null) return;
+    var (uri, ad) = secim;
+    if (uri == 'sec') {
       try {
         final ses = await Cihaz.sesSec();
         if (ses == null) return;
-        s.ezanSesiKaydet(ses.$1, ses.$2);
+        (uri, ad) = ses;
       } catch (_) {
         if (mounted) {
           ScaffoldMessenger.of(context)
@@ -88,16 +105,16 @@ class _BildirimAyarlariState extends State<BildirimAyarlari> {
         }
         return;
       }
-    } else {
-      return;
     }
-    setState(() {});
-    await Senkron.planla(s);
+    // Vakit sesi için eski genel ezan sesi ayarı da güncellenir; seçilmemiş vakitler onu kullanır.
+    if (!onceden && uri == null) s.ezanSesiKaydet(null, null);
+    await _kaydet(v, s.vakitAyarlari[v]!.sesli(onceden, uri, ad));
   }
 
-  String _ozet(VakitAyari a) => a.mod == UyariModu.kapali
-      ? 'Kapalı'
-      : '${a.mod.kisaAd} · ${a.oncedenDk == 0 ? 'hatırlatma kapalı' : '${a.oncedenDk} dk önce hatırlat'}';
+  String _ozet(VakitAyari a) => [
+        a.mod == UyariModu.kapali ? 'Vaktinde kapalı' : a.mod.kisaAd,
+        a.oncedenDk == 0 || a.oncedenMod == UyariModu.kapali ? 'hatırlatma kapalı' : '${a.oncedenDk} dk önce hatırlat',
+      ].join(' · ');
 
   @override
   Widget build(BuildContext context) {
@@ -141,9 +158,9 @@ class _BildirimAyarlariState extends State<BildirimAyarlari> {
                       ayar: ayarlar[v]!,
                       kapat: () => setState(() => _acik = null),
                       degisti: (a) => _kaydet(v, a),
-                      sesAd: s.ezanSesiAd,
-                      sesUri: s.ezanSesi,
-                      sesSec: _sesSec,
+                      genelSes: s.ezanSesi,
+                      genelSesAd: s.ezanSesiAd,
+                      sesSec: (onceden) => _sesSec(v, onceden),
                     )
                   : Material(
                       color: r.kart,
@@ -174,6 +191,19 @@ class _BildirimAyarlariState extends State<BildirimAyarlari> {
               child: Text('iPhone\'da bildirim sesi en fazla 30 saniye çalar; seçilen ezanın başı kullanılır.',
                   style: TextStyle(fontSize: 12, color: r.soluk)),
             ),
+          const SizedBox(height: 6),
+          Kutu(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: AnahtarSatiri(
+              baslik: 'Cuma sureleri hatırlatması',
+              alt: 'Perşembe akşamı Yâsîn ve Mülk, cuma sabahı Kehf',
+              deger: s.cumaSureleri,
+              degisti: (v) async {
+                setState(() => s.cumaSureleri = v);
+                await Senkron.planla(s);
+              },
+            ),
+          ),
           // iOS kilit ekranı sayacına ve telefonu sessize almaya izin vermiyor.
           if (!ios) ...[
           const SizedBox(height: 6),
@@ -230,12 +260,12 @@ class _AcikKart extends StatelessWidget {
     required this.ayar,
     required this.kapat,
     required this.degisti,
-    required this.sesAd,
-    required this.sesUri,
+    required this.genelSes,
+    required this.genelSesAd,
     required this.sesSec,
   });
-  final String? sesAd, sesUri;
-  final VoidCallback sesSec;
+  final String? genelSes, genelSesAd;
+  final ValueChanged<bool> sesSec;
   final Vakit vakit;
   final VakitAyari ayar;
   final VoidCallback kapat;
@@ -245,6 +275,49 @@ class _AcikKart extends StatelessWidget {
   Widget build(BuildContext context) {
     final r = context.renk;
     final altBaslik = TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: r.soluk);
+
+    Widget sesSatiri(bool onceden) {
+      final uri = onceden ? ayar.oncedenSes : (ayar.ses ?? genelSes);
+      final ad = onceden ? ayar.oncedenSesAd : (ayar.ses == null ? genelSesAd : ayar.sesAd);
+      return Padding(
+        padding: const EdgeInsets.only(top: 10),
+        child: Row(children: [
+          Expanded(
+            child: InkWell(
+              onTap: () => sesSec(onceden),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('Ses', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: r.yazi)),
+                const SizedBox(height: 2),
+                Text(ad ?? (ios ? 'iPhone\'un bildirim sesi' : 'Telefonun alarm sesi'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 13, color: r.soluk)),
+              ]),
+            ),
+          ),
+          TextButton(onPressed: () => sesSec(onceden), child: const Text('Değiştir')),
+          IconButton.filledTonal(
+            tooltip: 'Sesi dinle',
+            style: IconButton.styleFrom(
+                backgroundColor: r.acikYesil,
+                foregroundColor: Theme.of(context).colorScheme.primary,
+                fixedSize: const Size(44, 44)),
+            onPressed: () async {
+              try {
+                await Cihaz.sesCal(uri);
+              } catch (_) {
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context)
+                      .showSnackBar(const SnackBar(content: Text('Ses çalınamadı. Başka bir ses seçmeyi deneyin.')));
+                }
+              }
+            },
+            icon: const Icon(Icons.play_arrow_rounded),
+          ),
+        ]),
+      );
+    }
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -263,61 +336,36 @@ class _AcikKart extends StatelessWidget {
           ]),
         ),
         const SizedBox(height: 16),
-        Text('Vakit girince', style: altBaslik),
+        Text('Vaktinde', style: altBaslik),
         const SizedBox(height: 8),
         Segment<UyariModu>(
           secenekler: [for (final m in UyariModu.values) (m, m.kisaAd)],
           secili: ayar.mod,
           degisti: (m) => degisti(ayar.copyWith(mod: m)),
         ),
-        if (ayar.mod != UyariModu.kapali) ...[
-          const SizedBox(height: 16),
-          Text('Önceden hatırlat', style: altBaslik),
-          const SizedBox(height: 8),
-          Wrap(spacing: 6, runSpacing: 6, children: [
-            for (final dk in VakitAyari.oncedenSecenekleri)
-              Secim(dk == 0 ? 'Kapalı' : '$dk dk',
-                  secili: ayar.oncedenDk == dk, onTap: () => degisti(ayar.copyWith(oncedenDk: dk))),
-          ]),
-        ],
-        if (ayar.mod == UyariModu.ezan) ...[
-          const SizedBox(height: 14),
-          Divider(color: r.segment, height: 1),
+        if (ayar.mod == UyariModu.ezan) sesSatiri(false),
+        const SizedBox(height: 14),
+        Divider(color: r.segment, height: 1),
+        const SizedBox(height: 14),
+        Text('Vaktinden önce', style: altBaslik),
+        const SizedBox(height: 8),
+        Wrap(spacing: 6, runSpacing: 6, children: [
+          for (final dk in VakitAyari.oncedenSecenekleri)
+            Secim(dk == 0 ? 'Kapalı' : '$dk dk',
+                secili: ayar.oncedenDk == dk, onTap: () => degisti(ayar.copyWith(oncedenDk: dk))),
+        ]),
+        if (ayar.oncedenDk > 0) ...[
           const SizedBox(height: 10),
-          Row(children: [
-            Expanded(
-              child: InkWell(
-                onTap: sesSec,
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('Ezan sesi', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: r.yazi)),
-                  const SizedBox(height: 2),
-                  Text(sesAd ?? 'Telefonun alarm sesi',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 13, color: r.soluk)),
-                ]),
-              ),
-            ),
-            TextButton(onPressed: sesSec, child: const Text('Değiştir')),
-            IconButton.filledTonal(
-              tooltip: 'Ezan sesini dinle',
-              style: IconButton.styleFrom(
-                  backgroundColor: r.acikYesil,
-                  foregroundColor: Theme.of(context).colorScheme.primary,
-                  fixedSize: const Size(44, 44)),
-              onPressed: () async {
-                try {
-                  await Cihaz.sesCal(sesUri);
-                } catch (_) {
-                  if (context.mounted) {
-                    ScaffoldMessenger.of(context)
-                        .showSnackBar(const SnackBar(content: Text('Ses çalınamadı. Başka bir ses seçmeyi deneyin.')));
-                  }
-                }
-              },
-              icon: const Icon(Icons.play_arrow_rounded),
-            ),
-          ]),
+          Segment<UyariModu>(
+            secenekler: const [
+              (UyariModu.ezan, 'Seçili ses'),
+              (UyariModu.uyari, 'Kısa uyarı'),
+              (UyariModu.sessiz, 'Sessiz'),
+            ],
+            secili: ayar.oncedenMod == UyariModu.kapali ? UyariModu.uyari : ayar.oncedenMod,
+            degisti: (m) => degisti(ayar.copyWith(oncedenMod: m)),
+          ),
+          if (ayar.oncedenMod == UyariModu.ezan) sesSatiri(true),
         ],
       ]),
     );

@@ -106,7 +106,7 @@ void main() {
         if (e.key == 'bildirimler') {
           await t.tap(find.text('Akşam'));
           await t.pump();
-          expect(find.text('Önceden hatırlat'), findsOneWidget);
+          expect(find.text('Vaktinden önce'), findsOneWidget);
           expect(t.takeException(), isNull);
         }
         // Zamanlayıcıları durdurmak için ağacı kaldır.

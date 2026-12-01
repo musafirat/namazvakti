@@ -18,6 +18,7 @@ class PlanliBildirim {
     required this.mod,
     required this.vakit,
     this.onceden = false,
+    this.ses,
   });
   final int id;
   final DateTime time;
@@ -25,6 +26,9 @@ class PlanliBildirim {
   final UyariModu mod;
   final Vakit vakit;
   final bool onceden;
+
+  /// Sesli (ezan) modda çalacak ses; null ise genel ses.
+  final String? ses;
 }
 
 /// [days] içindeki tüm vakitleri zamana göre sıralı döndürür.
@@ -74,10 +78,9 @@ List<PlanliBildirim> bildirimPlani({
     final a = all[i];
     if (a.time.isAfter(limit)) break;
     final ayar = ayarlar[a.vakit] ?? VakitAyari.varsayilan(a.vakit);
-    if (ayar.mod == UyariModu.kapali) continue;
     if (ozelGun && !ozelGundeCalar(a)) continue;
     final ad = a.vakit == Vakit.aksam && a.day.isRamazan ? 'İftar (Akşam)' : a.vakit.ad;
-    if (a.time.isAfter(now)) {
+    if (ayar.mod != UyariModu.kapali && a.time.isAfter(now)) {
       out.add(PlanliBildirim(
         id: i * 2,
         time: a.time,
@@ -85,9 +88,10 @@ List<PlanliBildirim> bildirimPlani({
         body: metin(a),
         mod: ayar.mod,
         vakit: a.vakit,
+        ses: ayar.ses,
       ));
     }
-    if (ayar.oncedenDk > 0) {
+    if (ayar.oncedenDk > 0 && ayar.oncedenMod != UyariModu.kapali) {
       final t = a.time.subtract(Duration(minutes: ayar.oncedenDk));
       if (t.isAfter(now)) {
         out.add(PlanliBildirim(
@@ -95,14 +99,45 @@ List<PlanliBildirim> bildirimPlani({
           time: t,
           title: '$ad vaktine ${ayar.oncedenDk} dakika kaldı',
           body: '$ad: ${saat(a.time)}',
-          mod: ayar.mod == UyariModu.sessiz ? UyariModu.sessiz : UyariModu.uyari,
+          mod: ayar.oncedenMod,
           vakit: a.vakit,
           onceden: true,
+          ses: ayar.oncedenSes,
         ));
       }
     }
   }
   out.sort((a, b) => a.time.compareTo(b.time));
+  return out;
+}
+
+/// Perşembe akşamı (cuma gecesi) Yâsîn, cuma sabahı Kehf hatırlatması.
+List<PlanliBildirim> cumaHatirlatmalari({required List<PrayerDay> days, required DateTime now}) {
+  final out = <PlanliBildirim>[];
+  for (final d in days) {
+    final (t, baslik, metin) = switch (d.date.weekday) {
+      DateTime.thursday => (
+          d.times[Vakit.aksam]!.add(const Duration(minutes: 30)),
+          'Cuma gecesi',
+          'Yâsîn ve Mülk surelerini okumayı unutmayın. Daha fazla > Sureler'
+        ),
+      DateTime.friday => (
+          d.times[Vakit.gunes]!.add(const Duration(hours: 2)),
+          'Hayırlı cumalar',
+          'Kehf suresini okumayı unutmayın. Daha fazla > Sureler'
+        ),
+      _ => (null, '', ''),
+    };
+    if (t == null || !t.isAfter(now) || t.isAfter(now.add(const Duration(days: 8)))) continue;
+    out.add(PlanliBildirim(
+      id: 810000 + d.date.month * 100 + d.date.day,
+      time: t,
+      title: baslik,
+      body: metin,
+      mod: UyariModu.uyari,
+      vakit: Vakit.aksam,
+    ));
+  }
   return out;
 }
 
