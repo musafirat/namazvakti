@@ -65,3 +65,5 @@ flutter build apk --release
 ```
 
 Her push'ta GitHub Actions APK'yı derler; dosya Actions sayfasında `mihrabim-apk` olarak indirilebilir.
+`main` dalına her gönderimde APK ayrıca [son sürüm](https://github.com/musafirat/namazvakti/releases/latest)
+sayfasına `mihrabim.apk` olarak konur.
