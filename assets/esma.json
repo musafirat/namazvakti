@@ -1,0 +1,497 @@
+[
+ {
+  "no": 1,
+  "ad": "Allah",
+  "anlam": "Eşi ve benzeri olmayan, bütün kusurlardan uzak tek ilah"
+ },
+ {
+  "no": 2,
+  "ad": "Er-Rahmân",
+  "anlam": "Dünyada bütün yaratıklara merhamet eden"
+ },
+ {
+  "no": 3,
+  "ad": "Er-Rahîm",
+  "anlam": "Ahirette müminlere merhamet eden"
+ },
+ {
+  "no": 4,
+  "ad": "El-Melik",
+  "anlam": "Mülkün ve kâinatın sahibi"
+ },
+ {
+  "no": 5,
+  "ad": "El-Kuddûs",
+  "anlam": "Her türlü eksiklikten uzak"
+ },
+ {
+  "no": 6,
+  "ad": "Es-Selâm",
+  "anlam": "Kullarını selamete çıkaran"
+ },
+ {
+  "no": 7,
+  "ad": "El-Mü'min",
+  "anlam": "Güven veren"
+ },
+ {
+  "no": 8,
+  "ad": "El-Müheymin",
+  "anlam": "Her şeyi gözetip koruyan"
+ },
+ {
+  "no": 9,
+  "ad": "El-Azîz",
+  "anlam": "İzzet sahibi, mağlup edilemeyen"
+ },
+ {
+  "no": 10,
+  "ad": "El-Cebbâr",
+  "anlam": "Dilediğini yaptırmaya gücü yeten"
+ },
+ {
+  "no": 11,
+  "ad": "El-Mütekebbir",
+  "anlam": "Büyüklükte eşi olmayan"
+ },
+ {
+  "no": 12,
+  "ad": "El-Hâlık",
+  "anlam": "Yaratan"
+ },
+ {
+  "no": 13,
+  "ad": "El-Bâri",
+  "anlam": "Her şeyi kusursuz yaratan"
+ },
+ {
+  "no": 14,
+  "ad": "El-Musavvir",
+  "anlam": "Her şeye şekil veren"
+ },
+ {
+  "no": 15,
+  "ad": "El-Gaffâr",
+  "anlam": "Günahları çokça örten ve bağışlayan"
+ },
+ {
+  "no": 16,
+  "ad": "El-Kahhâr",
+  "anlam": "Her şeye galip gelen"
+ },
+ {
+  "no": 17,
+  "ad": "El-Vehhâb",
+  "anlam": "Karşılıksız veren"
+ },
+ {
+  "no": 18,
+  "ad": "Er-Rezzâk",
+  "anlam": "Rızık veren"
+ },
+ {
+  "no": 19,
+  "ad": "El-Fettâh",
+  "anlam": "Hayır kapılarını açan"
+ },
+ {
+  "no": 20,
+  "ad": "El-Alîm",
+  "anlam": "Her şeyi bilen"
+ },
+ {
+  "no": 21,
+  "ad": "El-Kâbıd",
+  "anlam": "Dilediğine darlık veren"
+ },
+ {
+  "no": 22,
+  "ad": "El-Bâsıt",
+  "anlam": "Dilediğine bolluk veren"
+ },
+ {
+  "no": 23,
+  "ad": "El-Hâfıd",
+  "anlam": "Dilediğini alçaltan"
+ },
+ {
+  "no": 24,
+  "ad": "Er-Râfi",
+  "anlam": "Dilediğini yükselten"
+ },
+ {
+  "no": 25,
+  "ad": "El-Muizz",
+  "anlam": "İzzet veren"
+ },
+ {
+  "no": 26,
+  "ad": "El-Müzill",
+  "anlam": "Zillete düşüren"
+ },
+ {
+  "no": 27,
+  "ad": "Es-Semî",
+  "anlam": "Her şeyi işiten"
+ },
+ {
+  "no": 28,
+  "ad": "El-Basîr",
+  "anlam": "Her şeyi gören"
+ },
+ {
+  "no": 29,
+  "ad": "El-Hakem",
+  "anlam": "Hükmeden, hakkı yerine getiren"
+ },
+ {
+  "no": 30,
+  "ad": "El-Adl",
+  "anlam": "Mutlak adalet sahibi"
+ },
+ {
+  "no": 31,
+  "ad": "El-Latîf",
+  "anlam": "Lütfu bol, en ince işleri bilen"
+ },
+ {
+  "no": 32,
+  "ad": "El-Habîr",
+  "anlam": "Her şeyden haberdar"
+ },
+ {
+  "no": 33,
+  "ad": "El-Halîm",
+  "anlam": "Yumuşak davranan, cezada acele etmeyen"
+ },
+ {
+  "no": 34,
+  "ad": "El-Azîm",
+  "anlam": "Pek yüce"
+ },
+ {
+  "no": 35,
+  "ad": "El-Gafûr",
+  "anlam": "Çok bağışlayan"
+ },
+ {
+  "no": 36,
+  "ad": "Eş-Şekûr",
+  "anlam": "Az amele çok mükâfat veren"
+ },
+ {
+  "no": 37,
+  "ad": "El-Aliyy",
+  "anlam": "Yüceler yücesi"
+ },
+ {
+  "no": 38,
+  "ad": "El-Kebîr",
+  "anlam": "Pek büyük"
+ },
+ {
+  "no": 39,
+  "ad": "El-Hafîz",
+  "anlam": "Koruyan"
+ },
+ {
+  "no": 40,
+  "ad": "El-Mukît",
+  "anlam": "Her yaratılanın gıdasını veren"
+ },
+ {
+  "no": 41,
+  "ad": "El-Hasîb",
+  "anlam": "Hesaba çeken"
+ },
+ {
+  "no": 42,
+  "ad": "El-Celîl",
+  "anlam": "Celal ve azamet sahibi"
+ },
+ {
+  "no": 43,
+  "ad": "El-Kerîm",
+  "anlam": "Cömert, ikramı bol"
+ },
+ {
+  "no": 44,
+  "ad": "Er-Rakîb",
+  "anlam": "Gözetleyen"
+ },
+ {
+  "no": 45,
+  "ad": "El-Mücîb",
+  "anlam": "Duaları kabul eden"
+ },
+ {
+  "no": 46,
+  "ad": "El-Vâsi",
+  "anlam": "İlmi ve rahmeti her şeyi kuşatan"
+ },
+ {
+  "no": 47,
+  "ad": "El-Hakîm",
+  "anlam": "Hikmet sahibi"
+ },
+ {
+  "no": 48,
+  "ad": "El-Vedûd",
+  "anlam": "Kullarını seven, sevilmeye layık"
+ },
+ {
+  "no": 49,
+  "ad": "El-Mecîd",
+  "anlam": "Şanı yüce"
+ },
+ {
+  "no": 50,
+  "ad": "El-Bâis",
+  "anlam": "Ölüleri dirilten"
+ },
+ {
+  "no": 51,
+  "ad": "Eş-Şehîd",
+  "anlam": "Her şeye şahit"
+ },
+ {
+  "no": 52,
+  "ad": "El-Hakk",
+  "anlam": "Varlığı hiç değişmeyen, gerçek"
+ },
+ {
+  "no": 53,
+  "ad": "El-Vekîl",
+  "anlam": "Kendisine güvenilip dayanılan"
+ },
+ {
+  "no": 54,
+  "ad": "El-Kaviyy",
+  "anlam": "Pek güçlü"
+ },
+ {
+  "no": 55,
+  "ad": "El-Metîn",
+  "anlam": "Çok sağlam"
+ },
+ {
+  "no": 56,
+  "ad": "El-Veliyy",
+  "anlam": "Müminlerin dostu"
+ },
+ {
+  "no": 57,
+  "ad": "El-Hamîd",
+  "anlam": "Övülmeye layık"
+ },
+ {
+  "no": 58,
+  "ad": "El-Muhsî",
+  "anlam": "Her şeyin sayısını bilen"
+ },
+ {
+  "no": 59,
+  "ad": "El-Mübdi",
+  "anlam": "Yoktan var eden"
+ },
+ {
+  "no": 60,
+  "ad": "El-Muîd",
+  "anlam": "Öldükten sonra tekrar dirilten"
+ },
+ {
+  "no": 61,
+  "ad": "El-Muhyî",
+  "anlam": "Hayat veren"
+ },
+ {
+  "no": 62,
+  "ad": "El-Mümît",
+  "anlam": "Ölümü yaratan"
+ },
+ {
+  "no": 63,
+  "ad": "El-Hayy",
+  "anlam": "Diri, ezelî ve ebedî hayat sahibi"
+ },
+ {
+  "no": 64,
+  "ad": "El-Kayyûm",
+  "anlam": "Her şeyi ayakta tutan"
+ },
+ {
+  "no": 65,
+  "ad": "El-Vâcid",
+  "anlam": "İstediğini istediği anda bulan"
+ },
+ {
+  "no": 66,
+  "ad": "El-Mâcid",
+  "anlam": "Kadri ve şanı büyük"
+ },
+ {
+  "no": 67,
+  "ad": "El-Vâhid",
+  "anlam": "Tek"
+ },
+ {
+  "no": 68,
+  "ad": "Es-Samed",
+  "anlam": "Hiçbir şeye muhtaç olmayan"
+ },
+ {
+  "no": 69,
+  "ad": "El-Kâdir",
+  "anlam": "Dilediğini yapmaya gücü yeten"
+ },
+ {
+  "no": 70,
+  "ad": "El-Muktedir",
+  "anlam": "Her şeye kudreti yeten"
+ },
+ {
+  "no": 71,
+  "ad": "El-Mukaddim",
+  "anlam": "Dilediğini öne alan"
+ },
+ {
+  "no": 72,
+  "ad": "El-Muahhir",
+  "anlam": "Dilediğini geriye bırakan"
+ },
+ {
+  "no": 73,
+  "ad": "El-Evvel",
+  "anlam": "Başlangıcı olmayan"
+ },
+ {
+  "no": 74,
+  "ad": "El-Âhir",
+  "anlam": "Sonu olmayan"
+ },
+ {
+  "no": 75,
+  "ad": "Ez-Zâhir",
+  "anlam": "Varlığı apaçık olan"
+ },
+ {
+  "no": 76,
+  "ad": "El-Bâtın",
+  "anlam": "Zatı gizli olan"
+ },
+ {
+  "no": 77,
+  "ad": "El-Vâlî",
+  "anlam": "Bütün kâinatı idare eden"
+ },
+ {
+  "no": 78,
+  "ad": "El-Müteâlî",
+  "anlam": "Pek yüce"
+ },
+ {
+  "no": 79,
+  "ad": "El-Berr",
+  "anlam": "İyilik ve ihsanı bol"
+ },
+ {
+  "no": 80,
+  "ad": "Et-Tevvâb",
+  "anlam": "Tövbeleri kabul eden"
+ },
+ {
+  "no": 81,
+  "ad": "El-Müntakim",
+  "anlam": "Suçluları cezalandıran"
+ },
+ {
+  "no": 82,
+  "ad": "El-Afüvv",
+  "anlam": "Affeden"
+ },
+ {
+  "no": 83,
+  "ad": "Er-Raûf",
+  "anlam": "Çok şefkatli"
+ },
+ {
+  "no": 84,
+  "ad": "Mâlikü'l-Mülk",
+  "anlam": "Mülkün ebedî sahibi"
+ },
+ {
+  "no": 85,
+  "ad": "Zü'l-Celâli ve'l-İkrâm",
+  "anlam": "Celal ve ikram sahibi"
+ },
+ {
+  "no": 86,
+  "ad": "El-Muksit",
+  "anlam": "Adaletle hükmeden"
+ },
+ {
+  "no": 87,
+  "ad": "El-Câmi",
+  "anlam": "Dilediğini bir araya getiren"
+ },
+ {
+  "no": 88,
+  "ad": "El-Ganiyy",
+  "anlam": "Zengin, hiçbir şeye muhtaç olmayan"
+ },
+ {
+  "no": 89,
+  "ad": "El-Muğnî",
+  "anlam": "Zengin eden"
+ },
+ {
+  "no": 90,
+  "ad": "El-Mâni",
+  "anlam": "Dilemediği şeye engel olan"
+ },
+ {
+  "no": 91,
+  "ad": "Ed-Dârr",
+  "anlam": "Elem veren"
+ },
+ {
+  "no": 92,
+  "ad": "En-Nâfi",
+  "anlam": "Fayda veren"
+ },
+ {
+  "no": 93,
+  "ad": "En-Nûr",
+  "anlam": "Nur veren"
+ },
+ {
+  "no": 94,
+  "ad": "El-Hâdî",
+  "anlam": "Hidayet veren"
+ },
+ {
+  "no": 95,
+  "ad": "El-Bedî",
+  "anlam": "Eşsiz yaratan"
+ },
+ {
+  "no": 96,
+  "ad": "El-Bâkî",
+  "anlam": "Varlığı sonsuz"
+ },
+ {
+  "no": 97,
+  "ad": "El-Vâris",
+  "anlam": "Her şeyin asıl sahibi"
+ },
+ {
+  "no": 98,
+  "ad": "Er-Reşîd",
+  "anlam": "Doğru yolu gösteren"
+ },
+ {
+  "no": 99,
+  "ad": "Es-Sabûr",
+  "anlam": "Çok sabırlı"
+ }
+]

@@ -38,6 +38,8 @@ Diyanet İşleri Başkanlığı vakitleriyle çalışan Android namaz vakti uygu
 - İmsakiye: telefondaki ~30 günlük vakit tablosu, Ramazan'da başlık değişir
 - Hicri takvim: miladi ay görünümünde hicri günler, yaklaşan dini günler ve kandiller.
   Ümmü'l-Kura takvimi temel alınır, Diyanet verisiyle gün farkı otomatik düzeltilir.
+- Namaz sonrası tesbihat (adım adım, 33'lük sayaçlarla), dualar (okunuş ve anlam), Esmaü'l-Hüsna (99 isim ve anlamları).
+  Metinler `assets/esma.json` ve `assets/dualar.json` içinde; kontrol edilecek.
 
 ## Bilinen eksikler
 
