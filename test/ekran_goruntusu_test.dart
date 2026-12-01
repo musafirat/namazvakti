@@ -138,6 +138,13 @@ void main() {
         await islem(t);
         await t.pump(const Duration(seconds: 2));
       }
+      // Görseller testte kendiliğinden yüklenmez.
+      await t.runAsync(() async {
+        for (final e in find.byType(Image).evaluate()) {
+          await precacheImage((e.widget as Image).image, e);
+        }
+      });
+      await t.pump();
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('../docs/ekranlar/$ad.png'));
       await t.pumpWidget(const SizedBox());
     });

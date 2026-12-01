@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_map/flutter_map.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
@@ -29,26 +30,56 @@ class _CamiHaritasiState extends State<CamiHaritasi> {
     _yukle();
   }
 
+  /// Overpass sunucuları; ana sunucu sık sık meşgul (429/504) olduğu için sırayla denenir.
+  static const _sunucular = [
+    'https://overpass-api.de/api/interpreter',
+    'https://overpass.private.coffee/api/interpreter',
+    'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+  ];
+
   Future<void> _yukle() async {
+    setState(() {
+      _hata = null;
+      _camiler = null;
+    });
     try {
-      final pos = await KonumServisi(DiyanetApi()).konumAl();
+      // Kapalı alanda GPS 20 sn içinde konum bulamayabilir; o zaman son bilinen konum kullanılır.
+      Position? bulunan;
+      try {
+        bulunan = await KonumServisi(DiyanetApi()).konumAl();
+      } catch (_) {
+        bulunan = await Geolocator.getLastKnownPosition();
+      }
+      final pos = bulunan;
+      if (!mounted) return;
       if (pos == null) {
         setState(() => _hata = 'Yakındaki camiler için konum izni ve GPS gerekli.');
         return;
       }
       setState(() => _ben = LatLng(pos.latitude, pos.longitude));
-      final res = await http.post(
-        Uri.parse('https://overpass-api.de/api/interpreter'),
-        headers: {'User-Agent': 'Mihrabim/1.0 (Android)'},
-        body: {'data': overpassSorgusu(pos.latitude, pos.longitude, 3000)},
-      ).timeout(const Duration(seconds: 30));
-      if (res.statusCode != 200) throw Exception('Harita servisi yanıt vermedi (${res.statusCode})');
-      final list = overpassCoz(
-          jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>,
-          pos.latitude, pos.longitude);
-      setState(() => _camiler = list);
+      Object? sonHata;
+      for (final adres in _sunucular) {
+        try {
+          final res = await http.post(
+            Uri.parse(adres),
+            headers: {'User-Agent': 'Mihrabim/1.0 (Android)'},
+            body: {'data': overpassSorgusu(pos.latitude, pos.longitude, 3000)},
+          ).timeout(const Duration(seconds: 25));
+          if (res.statusCode != 200) throw Exception('yanıt ${res.statusCode}');
+          final list = overpassCoz(
+              jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>,
+              pos.latitude, pos.longitude);
+          if (mounted) setState(() => _camiler = list);
+          return;
+        } catch (e) {
+          sonHata = e;
+        }
+      }
+      throw sonHata!;
     } catch (e) {
-      setState(() => _hata = 'Camiler yüklenemedi: $e');
+      if (mounted) {
+        setState(() => _hata = 'Camiler yüklenemedi. İnternet bağlantısını kontrol edip tekrar deneyin.\n\n($e)');
+      }
     }
   }
 
@@ -68,7 +99,16 @@ class _CamiHaritasiState extends State<CamiHaritasi> {
     return Scaffold(
       appBar: AppBar(title: const Text('Yakındaki camiler')),
       body: _hata != null
-          ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(_hata!)))
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  Text(_hata!, textAlign: TextAlign.center),
+                  const SizedBox(height: 16),
+                  FilledButton(onPressed: _yukle, child: const Text('Tekrar dene')),
+                ]),
+              ),
+            )
           : _ben == null
               ? const Center(child: CircularProgressIndicator())
               : Column(children: [

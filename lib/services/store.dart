@@ -130,6 +130,11 @@ class Store {
   int get sessizSure => _p.getInt('sessizSure') ?? 20;
   set sessizSure(int v) => _p.setInt('sessizSure', v);
 
+  /// Özel gün modunun ekranlarda görünen adı; kullanıcı Ayarlar'dan değiştirebilir.
+  static const varsayilanModAdi = 'Mod-D';
+  String get modAdi => _p.getString('modAdi') ?? varsayilanModAdi;
+  set modAdi(String v) => _p.setString('modAdi', v.trim().isEmpty ? varsayilanModAdi : v.trim());
+
   /// 'sistem', 'acik' veya 'koyu'.
   String get tema => _p.getString('tema') ?? 'sistem';
   set tema(String v) => _p.setString('tema', v);

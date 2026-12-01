@@ -8,6 +8,10 @@ import '../services/store.dart';
 import '../ui/parcalar.dart';
 import '../ui/tema.dart';
 
+/// Uygulamayla gelen ses (res/raw/dergah.mp3).
+const dergahUri = 'android.resource://com.musafirat.namaz_vakti/raw/dergah';
+const dergahAd = 'Dergâh eşiği';
+
 /// Vakit bildirimleri: her vakit için açılır kart.
 class BildirimAyarlari extends StatefulWidget {
   const BildirimAyarlari({super.key, required this.store});
@@ -55,6 +59,12 @@ class _BildirimAyarlariState extends State<BildirimAyarlari> {
             onTap: () => Navigator.pop(context, 'sec'),
           ),
           ListTile(
+            leading: const Icon(Icons.music_note_outlined),
+            title: const Text(dergahAd),
+            subtitle: const Text('Uygulamayla gelen ses'),
+            onTap: () => Navigator.pop(context, 'dergah'),
+          ),
+          ListTile(
             leading: const Icon(Icons.alarm),
             title: const Text('Telefonun alarm sesi'),
             onTap: () => Navigator.pop(context, 'alarm'),
@@ -64,6 +74,8 @@ class _BildirimAyarlariState extends State<BildirimAyarlari> {
     );
     if (secim == 'alarm') {
       s.ezanSesiKaydet(null, null);
+    } else if (secim == 'dergah') {
+      s.ezanSesiKaydet(dergahUri, dergahAd);
     } else if (secim == 'sec') {
       try {
         final ses = await Cihaz.sesSec();
@@ -191,7 +203,7 @@ class _BildirimAyarlariState extends State<BildirimAyarlari> {
           if (s.kadin)
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 12, 4, 0),
-              child: Text('Özel gün modu açıkken namaz bildirimleri susar; Ramazan\'da imsak ve iftar çalar.',
+              child: Text('${s.modAdi} açıkken namaz bildirimleri susar; Ramazan\'da imsak ve iftar çalar.',
                   style: TextStyle(fontSize: 12, color: r.soluk)),
             ),
         ]),
@@ -281,7 +293,16 @@ class _AcikKart extends StatelessWidget {
                   backgroundColor: r.acikYesil,
                   foregroundColor: Theme.of(context).colorScheme.primary,
                   fixedSize: const Size(44, 44)),
-              onPressed: () => Cihaz.sesCal(sesUri),
+              onPressed: () async {
+                try {
+                  await Cihaz.sesCal(sesUri);
+                } catch (_) {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context)
+                        .showSnackBar(const SnackBar(content: Text('Ses çalınamadı. Başka bir ses seçmeyi deneyin.')));
+                  }
+                }
+              },
               icon: const Icon(Icons.play_arrow_rounded),
             ),
           ]),

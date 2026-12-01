@@ -19,15 +19,7 @@ class Hakkinda extends StatelessWidget {
         child: ListView(padding: const EdgeInsets.fromLTRB(12, 0, 12, 24), children: [
           const SayfaBasligi('Hakkında'),
           const SizedBox(height: 16),
-          Center(
-            child: Container(
-              width: 72,
-              height: 72,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(color: r.acikYesil, borderRadius: BorderRadius.circular(20)),
-              child: Text('M', style: TextStyle(fontSize: 32, fontWeight: FontWeight.w800, color: ana)),
-            ),
-          ),
+          Center(child: Image.asset('assets/ikon.png', width: 88, height: 88)),
           const SizedBox(height: 12),
           Center(
             child: Text('Mihrabım', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: r.yazi)),
@@ -55,6 +47,8 @@ class Hakkinda extends StatelessWidget {
               _Satir('Reklam', 'Reklamsızdır'),
               const SizedBox(height: 12),
               _Satir('Vakitler', 'Diyanet İşleri Başkanlığı'),
+              const SizedBox(height: 12),
+              _Satir('Sürüm', surum),
             ]),
           ),
         ]),

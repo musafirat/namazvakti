@@ -21,7 +21,8 @@ Görüntüler örnek verilerle uygulamanın kendisinden alınır:
 - Her vakit için ezan sesi, kısa uyarı ya da sessiz bildirim; önceden uyarı
 - Kilit ekranında canlı sayaç ve üç ana ekran widget'ı
 - Namaz, kaza namazı ve oruç takibi
-- Özel gün modu, seyahat modu ve vakitte otomatik sessiz
+- Özel gün modu (ekranlarda "Mod-D"; adı Ayarlar'dan değiştirilebilir), seyahat modu ve vakitte otomatik sessiz
+- Ezan sesi: uygulamayla gelen "Dergâh eşiği", telefondan seçilen bir ses ya da telefonun alarm sesi
 - Kıble pusulası, zikirmatik, imsakiye, hicri takvim ve dini günler
 - Tesbihat, dualar, Esmaü'l-Hüsna, yakındaki camiler
 - Açık ve koyu tema
@@ -107,9 +108,8 @@ Görüntüler örnek verilerle uygulamanın kendisinden alınır:
   Servis kapanırsa Diyanet'in resmi Awqat Salah API'sine geçilmesi gerekir.
 - **Yaklaşık hesap:** İnternetsiz yedek hesap Diyanet verisinden birkaç dakika sapabilir; internet gelince Diyanet verisi kullanılır.
 - **Kilit ekranı ilerleme çubuğu:** Android bildirimleri çubuğu kendiliğinden ilerletemediği için kilit ekranında çubuk yok, sayaç var.
-- **Ezan sesi:** Uygulamada gömülü ezan kaydı yok. Vakit bildirimleri > Ezan sesi > Değiştir ile telefondan
-  bir ses dosyası seçilebilir ve dinlenebilir; seçilmezse telefonun alarm sesi çalar. Kullanım hakkı olan bir ezan kaydı
-  `android/app/src/main/res/raw/ezan.mp3` olarak eklenince bağlanacak.
+- **Ezan sesi:** Uygulamada gömülü ezan kaydı yok. Vakit bildirimleri > Ezan sesi > Değiştir ile uygulamayla gelen
+  "Dergâh eşiği" ya da telefondan bir ses dosyası seçilebilir ve dinlenebilir; seçilmezse telefonun alarm sesi çalar.
 - **Ayetler:** `assets/icerik.json` içindeki ayet metinleri şimdilik anlam özetidir, Diyanet mealiyle
   değiştirilecek. Hadis kaynak numaraları kontrol edilecek.
 - **Seyahat modu arka planda** son bilinen konumu kullanır; konum izni "Her zaman" verilmemişse sadece

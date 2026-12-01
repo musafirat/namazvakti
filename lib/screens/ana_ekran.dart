@@ -125,7 +125,7 @@ class _AnaEkranState extends State<AnaEkran> with WidgetsBindingObserver {
                           Icon(Icons.dark_mode_outlined, size: 16, color: r.gul),
                           const SizedBox(width: 6),
                           Text(
-                            s.ozelGunAktif ? 'Özel gün · ${s.ozelGunler.last.gunSayisi(_now)}. gün' : 'Özel gün',
+                            s.ozelGunAktif ? '${s.modAdi} · ${s.ozelGunler.last.gunSayisi(_now)}. gün' : s.modAdi,
                             style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: r.gul),
                           ),
                         ]),

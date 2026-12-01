@@ -2,7 +2,8 @@ package com.musafirat.namaz_vakti
 
 import android.annotation.SuppressLint
 import android.content.Intent
-import android.media.Ringtone
+import android.media.AudioAttributes
+import android.media.MediaPlayer
 import android.media.RingtoneManager
 import android.net.Uri
 import android.os.PowerManager
@@ -60,10 +61,27 @@ class MainActivity : FlutterActivity() {
                         val uri = secili?.let { Uri.parse(it) }
                             ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
                             ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
-                        zil = RingtoneManager.getRingtone(this@MainActivity, uri)?.apply { play() }
-                        // Önizleme: 8 saniye sonra kendiliğinden susar.
-                        window.decorView.postDelayed({ sesDur() }, 8000)
-                        result.success(null)
+                        // Ringtone zil sesi akışında çalar; telefon sessizde ya da titreşimdeyken
+                        // duyulmaz. Ezan bildirimi alarm akışında çaldığı için önizleme de öyle.
+                        try {
+                            zil = MediaPlayer().apply {
+                                setAudioAttributes(
+                                    AudioAttributes.Builder()
+                                        .setUsage(AudioAttributes.USAGE_ALARM)
+                                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                                        .build()
+                                )
+                                setDataSource(this@MainActivity, uri)
+                                setOnPreparedListener { it.start() }
+                                prepareAsync()
+                            }
+                            // Önizleme: 15 saniye sonra kendiliğinden susar.
+                            window.decorView.postDelayed(susturucu, 15000)
+                            result.success(null)
+                        } catch (e: Exception) {
+                            sesDur()
+                            result.error("ses", e.message, null)
+                        }
                     }
                     "sesDur" -> {
                         sesDur()
@@ -79,7 +97,8 @@ class MainActivity : FlutterActivity() {
         }
     }
 
-    private var zil: Ringtone? = null
+    private var zil: MediaPlayer? = null
+    private val susturucu = Runnable { sesDur() }
     private var bekleyenSecim: MethodChannel.Result? = null
 
     /**
@@ -119,7 +138,8 @@ class MainActivity : FlutterActivity() {
     }
 
     private fun sesDur() {
-        zil?.stop()
+        window.decorView.removeCallbacks(susturucu)
+        zil?.release()
         zil = null
     }
 

@@ -116,7 +116,7 @@ class _OzelGunEkraniState extends State<OzelGunEkrani> {
         child: Column(children: [
           Expanded(
             child: ListView(padding: const EdgeInsets.fromLTRB(12, 0, 12, 12), children: [
-              const SayfaBasligi('Özel gün modu'),
+              SayfaBasligi(s.modAdi),
               const SizedBox(height: 8),
               Container(
                 padding: const EdgeInsets.all(24),
