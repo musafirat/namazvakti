@@ -2,7 +2,9 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/hicri.dart';
 import '../core/models.dart';
+import '../core/yedek.dart';
 
 /// Uygulamanın telefonda sakladığı her şey. Hiçbir veri dışarı gönderilmez.
 class Store {
@@ -48,7 +50,7 @@ class Store {
         // Bozuk satırı atla.
       }
     }
-    return out;
+    return out..addAll(yedekGunler(out, konum, DateTime.now()));
   }
 
   DateTime? get sonGuncelleme {
@@ -127,4 +129,100 @@ class Store {
   /// Vakit girdikten sonra telefonun titreşimde kalacağı süre (dakika).
   int get sessizSure => _p.getInt('sessizSure') ?? 20;
   set sessizSure(int v) => _p.setInt('sessizSure', v);
+
+  /// 'sistem', 'acik' veya 'koyu'.
+  String get tema => _p.getString('tema') ?? 'sistem';
+  set tema(String v) => _p.setString('tema', v);
+
+  /// Ana ekran widget'larının görünümü: 'acik' veya 'koyu'.
+  String get widgetTema => _p.getString('widgetTema') ?? 'acik';
+  set widgetTema(String v) => _p.setString('widgetTema', v);
+
+  /// Kurulumda seçilen ev konumu (seyahat mesafesi buna göre).
+  Konum? get ev {
+    final s = _p.getString('ev');
+    return s == null ? konum : Konum.fromJson(jsonDecode(s));
+  }
+
+  set ev(Konum? k) => k == null ? _p.remove('ev') : _p.setString('ev', jsonEncode(k.toJson()));
+
+  /// Kullanıcının adlandırdığı konumlar (Memleket, İş...).
+  List<(String, Konum)> get kayitliKonumlar {
+    final s = _p.getString('kayitliKonumlar');
+    if (s == null) return [];
+    return [
+      for (final e in jsonDecode(s) as List)
+        ((e['ad'] as String), Konum.fromJson(e['konum'] as Map<String, dynamic>)),
+    ];
+  }
+
+  set kayitliKonumlar(List<(String, Konum)> l) => _p.setString('kayitliKonumlar',
+      jsonEncode([for (final (ad, k) in l) {'ad': ad, 'konum': k.toJson()}]));
+
+  /// Seyahatte konum değişince gösterilen kart: önceki konum. null ise kart yok.
+  Konum? get seyahatOnceki {
+    final s = _p.getString('seyahatOnceki');
+    return s == null ? null : Konum.fromJson(jsonDecode(s));
+  }
+
+  set seyahatOnceki(Konum? k) =>
+      k == null ? _p.remove('seyahatOnceki') : _p.setString('seyahatOnceki', jsonEncode(k.toJson()));
+
+  bool get seferiHatirlatma => _p.getBool('seferiHatirlatma') ?? true;
+  set seferiHatirlatma(bool v) => _p.setBool('seferiHatirlatma', v);
+
+  /// Geçmiş günlerde işaretlenmeyen farzlar kendiliğinden kazaya eklensin mi.
+  bool get kazaOtomatik => _p.getBool('kazaOtomatik') ?? false;
+  set kazaOtomatik(bool v) {
+    _p.setBool('kazaOtomatik', v);
+    // Sadece açıldığı günden sonraki günler işlenir.
+    final n = DateTime.now();
+    if (v) kazaOtomatikBas = DateTime(n.year, n.month, n.day + 1);
+  }
+
+  DateTime? get kazaOtomatikBas {
+    final s = _p.getString('kazaOtomatikBas');
+    return s == null ? null : DateTime.parse(s);
+  }
+
+  set kazaOtomatikBas(DateTime? t) =>
+      t == null ? _p.remove('kazaOtomatikBas') : _p.setString('kazaOtomatikBas', t.toIso8601String());
+
+  /// Kılınan kaza namazı sayısı, ay anahtarına göre ("2026-12").
+  Map<String, int> get kazaKilinan {
+    final s = _p.getString('kazaKilinan');
+    if (s == null) return {};
+    return (jsonDecode(s) as Map<String, dynamic>).map((k, v) => MapEntry(k, v as int));
+  }
+
+  set kazaKilinan(Map<String, int> m) => _p.setString('kazaKilinan', jsonEncode(m));
+
+  int get kazaOrucTutulan => _p.getInt('kazaOrucTutulan') ?? 0;
+  set kazaOrucTutulan(int v) => _p.setInt('kazaOrucTutulan', v < 0 ? 0 : v);
+
+  bool get nafilePztPer => _p.getBool('nafilePztPer') ?? false;
+  set nafilePztPer(bool v) => _p.setBool('nafilePztPer', v);
+
+  bool get eyyamBiz => _p.getBool('eyyamBiz') ?? false;
+  set eyyamBiz(bool v) => _p.setBool('eyyamBiz', v);
+
+  /// "Önceki konumda kal" denilen ilçe; GPS bu ilçeyi gösterdikçe konum değiştirilmez.
+  int? get seyahatYoksay => _p.getInt('seyahatYoksay');
+  set seyahatYoksay(int? v) => v == null ? _p.remove('seyahatYoksay') : _p.setInt('seyahatYoksay', v);
+}
+
+/// Diyanet verisi 7 günden azına yetiyorsa eksik günleri yaklaşık hesapla tamamlar
+/// (konumun koordinatı biliniyorsa).
+List<PrayerDay> yedekGunler(List<PrayerDay> diyanet, Konum? k, DateTime now) {
+  if (k?.enlem == null || k?.boylam == null) return const [];
+  final bugun = DateTime(now.year, now.month, now.day);
+  final hedef = bugun.add(const Duration(days: 7));
+  var bas = bugun.subtract(const Duration(days: 1));
+  if (diyanet.isNotEmpty && !diyanet.last.date.isBefore(bas)) {
+    bas = diyanet.last.date.add(const Duration(days: 1));
+  }
+  final gun = hedef.difference(bas).inDays + 1;
+  if (gun <= 0) return const [];
+  return yedekVakitler(
+      enlem: k!.enlem!, boylam: k.boylam!, bas: bas, gunSayisi: gun, hicri: HicriHesap.diyanetle(diyanet));
 }

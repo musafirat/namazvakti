@@ -78,6 +78,21 @@ class KonumServisi {
       ilceId: ilce.id,
       sehir: sehir.name,
       ilce: ilce.name,
+      enlem: pos.latitude,
+      boylam: pos.longitude,
     );
+  }
+
+  /// Elle seçilen ilçeye adresinden yaklaşık koordinat ekler (bulunamazsa olduğu gibi döner).
+  static Future<Konum> koordinatEkle(Konum k) async {
+    if (k.enlem != null) return k;
+    try {
+      final l = await Geocoding(locale: const Locale('tr', 'TR'))
+          .locationFromAddress('${k.ilce}, ${k.sehir}');
+      if (l.isNotEmpty) return k.koordinatla(l.first.latitude, l.first.longitude);
+    } catch (_) {
+      // Koordinat yalnızca yedek hesap ve mesafe için; yoksa da çalışır.
+    }
+    return k;
   }
 }

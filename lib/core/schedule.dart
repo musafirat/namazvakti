@@ -106,6 +106,13 @@ List<PlanliBildirim> bildirimPlani({
   return out;
 }
 
+/// Sayaç başlığı: "Akşam ezanına", "İmsak vaktine"...
+String hedefYazi(Vakit v) => switch (v) {
+      Vakit.imsak => 'İmsak vaktine',
+      Vakit.gunes => 'Güneşin doğuşuna',
+      _ => '${v.ad} ezanına',
+    };
+
 String iki(int n) => n.toString().padLeft(2, '0');
 String saat(DateTime t) => '${iki(t.hour)}:${iki(t.minute)}';
 

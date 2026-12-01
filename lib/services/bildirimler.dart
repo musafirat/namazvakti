@@ -42,6 +42,12 @@ class Bildirimler {
     }
   }
 
+  static Future<void> bildirimIzniIste() async => _android?.requestNotificationsPermission();
+  static Future<void> tamZamanliIzniIste() async => _android?.requestExactAlarmsPermission();
+  static Future<bool> rahatsizEtmeyinVar() async =>
+      await _android?.hasNotificationPolicyAccess() ?? false;
+  static Future<void> rahatsizEtmeyinIste() async => _android?.requestNotificationPolicyAccess();
+
   static Future<bool> bildirimIzniVar() async =>
       await _android?.areNotificationsEnabled() ?? false;
 
@@ -81,7 +87,7 @@ class Bildirimler {
       };
   }
 
-  static AndroidNotificationDetails _geriSayimDetay(VakitAni hedef, Duration omur) =>
+  static AndroidNotificationDetails _geriSayimDetay(VakitAni hedef, Duration omur, String? konum) =>
       AndroidNotificationDetails(
         'geri_sayim', 'Geri sayım',
         channelDescription: 'Kilit ekranında ve üst çubukta sıradaki vakte kalan süre',
@@ -97,13 +103,21 @@ class Bildirimler {
         usesChronometer: true,
         chronometerCountDown: true,
         requestPromotedOngoing: true,
+        // Android 16 üst çubuk rozetinde sayacın yanında görünen kısa ad.
+        shortCriticalText: hedef.vakit.ad,
+        subText: konum,
+        styleInformation: BigTextStyleInformation(_gunVakitleri(hedef)),
         timeoutAfter: omur.inMilliseconds,
         visibility: NotificationVisibility.public,
         category: AndroidNotificationCategory.status,
       );
 
-  static String _geriSayimBaslik(VakitAni a) => '${a.vakit.ad} vaktine kalan süre';
-  static String _geriSayimMetin(VakitAni a) => '${a.vakit.ad}: ${saat(a.time)}';
+  static String _geriSayimBaslik(VakitAni a) => hedefYazi(a.vakit);
+  static String _geriSayimMetin(VakitAni a) => _gunVakitleri(a);
+
+  /// Kilit ekranında altı vaktin listesi: "İmsak 06:35 · Güneş 08:06 · ...".
+  static String _gunVakitleri(VakitAni a) =>
+      [for (final v in Vakit.values) '${v.ad} ${saat(a.day.times[v]!)}'].join(' · ');
 
   /// Tüm bildirimleri baştan planlar.
   static Future<void> planla({
@@ -111,7 +125,9 @@ class Bildirimler {
     required Map<Vakit, VakitAyari> ayarlar,
     required bool ozelGun,
     required bool geriSayim,
+    String? konum,
     required String Function(VakitAni) metin,
+    List<PlanliBildirim> ekler = const [],
   }) async {
     await init();
     await _plugin.cancelAll();
@@ -121,7 +137,8 @@ class Bildirimler {
         : AndroidScheduleMode.inexactAllowWhileIdle;
 
     final plan = bildirimPlani(
-        days: days, ayarlar: ayarlar, now: now, ozelGun: ozelGun, metin: metin);
+        days: days, ayarlar: ayarlar, now: now, ozelGun: ozelGun, metin: metin)
+      ..addAll(ekler);
     for (final b in plan) {
       await _plugin.zonedSchedule(
         id: b.id,
@@ -146,7 +163,7 @@ class Bildirimler {
       if (!hedef.time.isAfter(now)) continue;
       final details = NotificationDetails(
         android: _geriSayimDetay(
-            hedef, hedef.time.difference(basla.isAfter(now) ? basla : now)),
+            hedef, hedef.time.difference(basla.isAfter(now) ? basla : now), konum),
       );
       if (basla.isAfter(now)) {
         await _plugin.zonedSchedule(
