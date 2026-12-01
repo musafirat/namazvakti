@@ -95,7 +95,7 @@ class _CamiHaritasiState extends State<CamiHaritasi> {
                               ),
                             ),
                         ]),
-                        const SimpleAttributionWidget(source: Text('OpenStreetMap katkıcıları')),
+                        SimpleAttributionLayer(builder: (_) => const Text('© OpenStreetMap katkıcıları')),
                       ],
                     ),
                   ),
