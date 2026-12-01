@@ -152,6 +152,25 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
           value: s.seyahatModu,
           onChanged: (v) => _kaydet(() => s.seyahatModu = v),
         ),
+        SwitchListTile(
+          title: const Text('Vakitte otomatik sessiz'),
+          subtitle: Text('Vakit girince telefon ${s.sessizSure} dakika titreşimde kalır, '
+              'sonra eski haline döner'),
+          value: s.otomatikSessiz,
+          onChanged: (v) => _kaydet(() => s.otomatikSessiz = v),
+        ),
+        if (s.otomatikSessiz)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Wrap(spacing: 8, children: [
+              for (final dk in const [10, 15, 20, 30, 45])
+                ChoiceChip(
+                  label: Text('$dk dk'),
+                  selected: s.sessizSure == dk,
+                  onSelected: (_) => _kaydet(() => s.sessizSure = dk),
+                ),
+            ]),
+          ),
         const Divider(),
         ListTile(
           leading: const Icon(Icons.place),

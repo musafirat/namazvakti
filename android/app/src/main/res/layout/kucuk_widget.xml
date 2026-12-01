@@ -11,7 +11,7 @@
         android:id="@+id/baslik"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Namaz Vakti"
+        android:text="Mihrabım"
         android:textColor="#CCFFFFFF"
         android:textSize="13sp" />
     <Chronometer
