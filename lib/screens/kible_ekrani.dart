@@ -7,6 +7,7 @@ import 'package:sensors_plus/sensors_plus.dart';
 
 import '../core/cami.dart' show mesafe;
 import '../core/hicri.dart';
+import '../services/cihaz.dart';
 import '../services/diyanet_api.dart';
 import '../services/konum_servisi.dart';
 import '../ui/parcalar.dart';
@@ -46,6 +47,12 @@ class _KibleEkraniState extends State<KibleEkrani> {
   void initState() {
     super.initState();
     _konum();
+    if (ios) {
+      // iPhone'da sistemin kalibre ettiği yön daha doğru.
+      _m = Cihaz.pusula().listen(_yonGeldi,
+          onError: (_) => setState(() => _hata = 'Bu telefonda pusula sensörü yok.'));
+      return;
+    }
     _a = accelerometerEventStream().listen((e) {
       _acc = [e.x, e.y, e.z];
       _hesapla();
@@ -75,7 +82,10 @@ class _KibleEkraniState extends State<KibleEkrani> {
   void _hesapla() {
     if (_acc == null || _mag == null) return;
     final y = pusulaYonu(_acc!, _mag!);
-    if (y == null) return;
+    if (y != null) _yonGeldi(y);
+  }
+
+  void _yonGeldi(double y) {
     // Titremeyi azaltmak için yumuşatma (açı farkı -180..180 aralığında).
     final once = _yon ?? y;
     final fark = ((y - once + 540) % 360) - 180;

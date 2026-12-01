@@ -1,0 +1,35 @@
+name: iOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      # İmzasız derleme: Apple hesabı gerekmez. Telefona kurmak için
+      # .ipa, Sideloadly/AltStore ya da Xcode ile kendi Apple kimliğinizle imzalanır.
+      - run: flutter build ios --release --no-codesign
+      - name: .ipa paketle
+        run: |
+          mkdir Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qr mihrabim-imzasiz.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mihrabim-ios-imzasiz
+          path: mihrabim-imzasiz.ipa

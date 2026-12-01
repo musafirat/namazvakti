@@ -173,7 +173,7 @@ class _ZikirmatikState extends State<Zikirmatik> {
             ),
             const Spacer(),
             Text(
-              'Hedefe ulaşınca kısa titreşim. Ses tuşlarıyla da sayabilirsiniz.'
+              'Hedefe ulaşınca kısa titreşim.${ios ? '' : ' Ses tuşlarıyla da sayabilirsiniz.'}'
               '${hedef > 0 ? '\nBugüne kadar toplam $_toplam.' : ''}',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 13, height: 1.5, color: r.soluk),

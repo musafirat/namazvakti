@@ -5,6 +5,7 @@ import '../core/models.dart';
 import '../core/schedule.dart';
 import '../core/takip.dart';
 import '../core/tarih.dart';
+import '../services/cihaz.dart';
 import '../services/senkron.dart';
 import '../services/store.dart';
 import '../ui/parcalar.dart';
@@ -174,7 +175,7 @@ class _OzelGunEkraniState extends State<OzelGunEkrani> {
                       aktif ? r.gul : Theme.of(context).colorScheme.primary),
                   durum(Icons.restaurant_outlined, 'İmsak ve iftar hatırlatması', 'Açık',
                       Theme.of(context).colorScheme.primary),
-                  durum(Icons.lock_clock_outlined, 'Kilit ekranı sayacı', s.geriSayimBildirimi ? 'Açık' : 'Kapalı',
+                  if (!ios) durum(Icons.lock_clock_outlined, 'Kilit ekranı sayacı', s.geriSayimBildirimi ? 'Açık' : 'Kapalı',
                       Theme.of(context).colorScheme.primary),
                 ]),
               ),
