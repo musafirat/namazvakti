@@ -9,8 +9,8 @@ Diyanet İşleri Başkanlığı vakitleriyle çalışan Android namaz vakti uygu
 | <img src="docs/ekranlar/ana_ekran.png" width="200"> | <img src="docs/ekranlar/ana_ekran_koyu.png" width="200"> | <img src="docs/ekranlar/takip_namaz.png" width="200"> | <img src="docs/ekranlar/takip_kaza.png" width="200"> |
 | **Oruç** | **Vakit bildirimleri** | **Özel gün** | **Seyahat** |
 | <img src="docs/ekranlar/takip_oruc.png" width="200"> | <img src="docs/ekranlar/bildirimler.png" width="200"> | <img src="docs/ekranlar/ozel_gun.png" width="200"> | <img src="docs/ekranlar/seyahat.png" width="200"> |
-| **İmsakiye** | **Zikirmatik** | **Daha fazla** | |
-| <img src="docs/ekranlar/imsakiye.png" width="200"> | <img src="docs/ekranlar/zikirmatik.png" width="200"> | <img src="docs/ekranlar/daha_fazla.png" width="200"> | |
+| **İmsakiye** | **Zikirmatik** | **Daha fazla** | **Hakkında** |
+| <img src="docs/ekranlar/imsakiye.png" width="200"> | <img src="docs/ekranlar/zikirmatik.png" width="200"> | <img src="docs/ekranlar/daha_fazla.png" width="200"> | <img src="docs/ekranlar/hakkinda.png" width="200"> |
 
 Görüntüler örnek verilerle uygulamanın kendisinden alınır:
 `EKRAN=1 flutter test test/ekran_goruntusu_test.dart --update-goldens` komutu `docs/ekranlar/` klasörünü yeniler.
@@ -25,6 +25,7 @@ Görüntüler örnek verilerle uygulamanın kendisinden alınır:
 - Kıble pusulası, zikirmatik, imsakiye, hicri takvim ve dini günler
 - Tesbihat, dualar, Esmaü'l-Hüsna, yakındaki camiler
 - Açık ve koyu tema
+- Reklamsızdır. Musa FIRAT tarafından Allah rızası için yapılmıştır.
 
 ## Kurulum
 

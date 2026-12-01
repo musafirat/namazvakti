@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:namaz_vakti/screens/hakkinda.dart';
 import 'package:namaz_vakti/screens/bildirim_ayarlari.dart';
 import 'package:namaz_vakti/screens/imsakiye.dart';
 import 'package:namaz_vakti/screens/kabuk.dart';
@@ -113,6 +114,7 @@ void main() {
     ('seyahat', false, (s) => SeyahatEkrani(store: s), null),
     ('imsakiye', false, (s) => Imsakiye(store: s), null),
     ('zikirmatik', true, (s) => const Zikirmatik(), null),
+    ('hakkinda', false, (s) => const Hakkinda(), null),
   ];
 
   for (final (ad, koyu, ekran, islem) in ekranlar) {
