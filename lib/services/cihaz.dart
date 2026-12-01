@@ -15,7 +15,7 @@ class Cihaz {
 
   static Future<void> pilIzniIste() => _kanal.invokeMethod('pilIzniIste');
 
-  /// Ezan sesinin önizlemesi, 8 sn çalar. [uri] yoksa telefonun alarm sesi.
+  /// Ezan sesinin önizlemesi, 15 sn çalar (alarm ses düzeyinde). [uri] yoksa telefonun alarm sesi.
   static Future<void> sesCal([String? uri]) => _kanal.invokeMethod('sesCal', uri);
 
   /// Telefondan ses dosyası seçtirir; uygulamaya kopyalar. Vazgeçilirse null.

@@ -417,7 +417,7 @@ class _ProfilAdimi extends StatelessWidget {
       Expanded(
         child: ListView(children: [
           const _Baslik(2, 'Uygulamayı size göre ayarlayalım',
-              'Bu bilgi sadece telefonunuzda kalır. Kadın kullanıcılar için özel gün modu açılır.'),
+              'Bu bilgi sadece telefonunuzda kalır. Kadın kullanıcılar için ${Store.varsayilanModAdi} açılır.'),
           const SizedBox(height: 24),
           Row(children: [
             kart('kadin', 'Kadın', Icons.face_3_outlined),
@@ -432,7 +432,7 @@ class _ProfilAdimi extends StatelessWidget {
               Row(children: [
                 Icon(Icons.dark_mode_outlined, color: r.gul, size: 20),
                 const SizedBox(width: 10),
-                Text('Özel gün modu', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: r.gul)),
+                Text(Store.varsayilanModAdi, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: r.gul)),
               ]),
               const SizedBox(height: 12),
               Text(

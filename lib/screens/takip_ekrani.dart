@@ -167,7 +167,7 @@ class _NamazSekmesiState extends State<_NamazSekmesi> {
           if (ozel)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-              child: Text('Özel gün: bu gün namaz takibine dahil edilmez.',
+              child: Text('${s.modAdi}: bu gün namaz takibine dahil edilmez.',
                   style: TextStyle(fontSize: 14, color: r.gul)),
             )
           else
@@ -241,7 +241,9 @@ class _NamazSekmesiState extends State<_NamazSekmesi> {
                     onTap: () => setState(() => _gun = g),
                     child: Padding(
                       padding: const EdgeInsets.only(bottom: 6),
-                      child: Text(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
                         g == bugun ? 'Bugün' : kisaGunAdlari[g.weekday - 1],
                         textAlign: TextAlign.center,
                         maxLines: 1,
@@ -250,6 +252,7 @@ class _NamazSekmesiState extends State<_NamazSekmesi> {
                           fontWeight: g == bugun || g == _gun ? FontWeight.w800 : FontWeight.w400,
                           color: g == bugun ? ana : r.soluk,
                         ),
+                      ),
                       ),
                     ),
                   ),
@@ -295,7 +298,7 @@ class _NamazSekmesiState extends State<_NamazSekmesi> {
             ('Vaktinde', r.ana, null),
             ('Kaza', r.amber, null),
             ('Kılınmadı', null, koyu ? r.cizgi : _kenar),
-            if (s.kadin) ('Özel gün', koyu ? r.gulZemin : _gulAcik, null),
+            if (s.kadin) (s.modAdi, koyu ? r.gulZemin : _gulAcik, null),
           ]),
         ]),
       ),
@@ -650,7 +653,7 @@ class _OrucSekmesiState extends State<_OrucSekmesi> {
           const SizedBox(height: 14),
           _Aciklama([
             ('Tutuldu', r.ana, null),
-            if (s.kadin) ('Özel gün', koyu ? r.gulZemin : _gulAcik, null),
+            if (s.kadin) (s.modAdi, koyu ? r.gulZemin : _gulAcik, null),
             ('Tutulamadı', r.amber, null),
           ]),
           const SizedBox(height: 8),

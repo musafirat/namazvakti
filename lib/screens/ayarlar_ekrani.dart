@@ -24,6 +24,28 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
     if (mounted) setState(() {});
   }
 
+  Future<void> _modAdiDegistir() async {
+    final c = TextEditingController(text: s.modAdi);
+    final yeni = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Özel gün modunun adı'),
+        content: TextField(
+          controller: c,
+          autofocus: true,
+          maxLength: 20,
+          decoration: const InputDecoration(helperText: 'Ekranlarda bu ad görünür.'),
+          onSubmitted: (v) => Navigator.pop(context, v),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, Store.varsayilanModAdi), child: const Text('Varsayılan')),
+          TextButton(onPressed: () => Navigator.pop(context, c.text), child: const Text('Kaydet')),
+        ],
+      ),
+    );
+    if (yeni != null && mounted) setState(() => s.modAdi = yeni);
+  }
+
   @override
   Widget build(BuildContext context) {
     final r = context.renk;
@@ -58,9 +80,22 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
-            child: Text('Kadın seçilirse özel gün modu ve takibi açılır. Bilgi sadece telefonda kalır.',
+            child: Text('Kadın seçilirse ${s.modAdi} (özel gün modu) ve takibi açılır. Bilgi sadece telefonda kalır.',
                 style: TextStyle(fontSize: 12, color: r.soluk)),
           ),
+          if (s.kadin) ...[
+            const SizedBox(height: 12),
+            Kutu(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: ListTile(
+                title: Text('Özel gün modunun adı',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: r.yazi)),
+                subtitle: Text(s.modAdi, style: TextStyle(fontSize: 13, color: r.soluk)),
+                trailing: Icon(Icons.edit_outlined, color: r.soluk),
+                onTap: _modAdiDegistir,
+              ),
+            ),
+          ],
           const SizedBox(height: 24),
           Text(
             'Vakitler: Diyanet İşleri Başkanlığı. Telefonda yaklaşık 30 günlük veri saklanır; '

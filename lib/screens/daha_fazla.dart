@@ -11,6 +11,7 @@ import 'bildirim_ayarlari.dart';
 import 'cami_haritasi.dart';
 import 'dualar_ekrani.dart';
 import 'esma_ekrani.dart';
+import 'hakkinda.dart';
 import 'hicri_takvim.dart';
 import 'imsakiye.dart';
 import 'seyahat_ekrani.dart';
@@ -161,6 +162,13 @@ class _DahaFazlaState extends State<DahaFazla> {
                   ),
                 ),
             ],
+          ),
+          const SizedBox(height: 16),
+          Center(
+            child: TextButton(
+              onPressed: () => _ac(const Hakkinda()),
+              child: const Text('Hakkında'),
+            ),
           ),
         ]),
       ),
