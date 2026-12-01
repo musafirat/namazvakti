@@ -44,6 +44,8 @@ dependencies:
   geocoding: ^5.0.1
   home_widget: ^0.10.0
   workmanager: ^0.10.10
+  hijri: ^3.0.1
+  sensors_plus: ^7.1.1
 
 dev_dependencies:
   flutter_test:

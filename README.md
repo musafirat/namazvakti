@@ -29,6 +29,16 @@ Diyanet İşleri Başkanlığı vakitleriyle çalışan Android namaz vakti uygu
   sonra eski haline döner. Kullanıcı bu arada sesi kendisi değiştirdiyse dokunulmaz.
   Özel gün modunda çalışmaz.
 
+## 3. aşamada olanlar (ilk kısım)
+
+- Alt menü: Vakitler, Takip, Kıble, Daha fazla
+- Kıble pusulası: GPS konumundan kıble açısı, telefon sensörleriyle eğime göre düzeltilmiş pusula,
+  kıbleye dönünce titreşim. Manyetik sapma (Türkiye'de ~5-6°) şimdilik düzeltilmiyor.
+- Zikirmatik: 33/99/100/hedefsiz, tur sayacı, toplam
+- İmsakiye: telefondaki ~30 günlük vakit tablosu, Ramazan'da başlık değişir
+- Hicri takvim: miladi ay görünümünde hicri günler, yaklaşan dini günler ve kandiller.
+  Ümmü'l-Kura takvimi temel alınır, Diyanet verisiyle gün farkı otomatik düzeltilir.
+
 ## Bilinen eksikler
 
 - **Vakit kaynağı:** Diyanet verisini aynen veren `ezanvakti.emushaf.net` servisi kullanılıyor (gayriresmi).
