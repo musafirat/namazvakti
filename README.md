@@ -11,8 +11,10 @@ Diyanet İşleri Başkanlığı vakitleriyle çalışan Android namaz vakti uygu
 | <img src="docs/ekranlar/takip_oruc.png" width="200"> | <img src="docs/ekranlar/bildirimler.png" width="200"> | <img src="docs/ekranlar/ozel_gun.png" width="200"> | <img src="docs/ekranlar/seyahat.png" width="200"> |
 | **İmsakiye** | **Zikirmatik** | **Daha fazla** | **Hakkında** |
 | <img src="docs/ekranlar/imsakiye.png" width="200"> | <img src="docs/ekranlar/zikirmatik.png" width="200"> | <img src="docs/ekranlar/daha_fazla.png" width="200"> | <img src="docs/ekranlar/hakkinda.png" width="200"> |
-| **Sureler** | **Yâsîn** | | |
-| <img src="docs/ekranlar/sureler.png" width="200"> | <img src="docs/ekranlar/sure_yasin.png" width="200"> | | |
+| **Sureler** | **Yâsîn** | **İslami sözlük** | **Günün yemeği** |
+| <img src="docs/ekranlar/sureler.png" width="200"> | <img src="docs/ekranlar/sure_yasin.png" width="200"> | <img src="docs/ekranlar/sozluk.png" width="200"> | <img src="docs/ekranlar/gunun_yemegi.png" width="200"> |
+| **Günün kelimesi ve yemeği** | | | |
+| <img src="docs/ekranlar/ana_ekran_alt.png" width="200"> | | | |
 
 Görüntüler örnek verilerle uygulamanın kendisinden alınır:
 `EKRAN=1 flutter test test/ekran_goruntusu_test.dart --update-goldens` komutu `docs/ekranlar/` klasörünü yeniler.
@@ -28,6 +30,8 @@ Görüntüler örnek verilerle uygulamanın kendisinden alınır:
 - Sık okunan sureler (Fâtiha, Yâsîn, Kehf, Mülk, Nebe, Rahmân, Vâkıa, namaz sureleri...) Arapça metin ve Diyanet mealiyle; perşembe akşamı ve cuma sabahı hatırlatma
 - Kıble pusulası, zikirmatik, imsakiye, hicri takvim ve dini günler
 - Tesbihat, namaz duaları (kunut dahil) okunuş ve anlamlarıyla, Esmaü'l-Hüsna, yakındaki camiler
+- Aranabilir İslami sözlük (210 terim); ana ekranda her gün bir kelime ve anlamı
+- Günün yemeği: her gün Türk mutfağından bir yemek, malzemeleri ve tarifiyle
 - Açık ve koyu tema
 - Reklamsızdır. Musa FIRAT tarafından Allah rızası için yapılmıştır.
 

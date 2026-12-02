@@ -15,6 +15,7 @@ import 'hakkinda.dart';
 import 'hicri_takvim.dart';
 import 'imsakiye.dart';
 import 'seyahat_ekrani.dart';
+import 'sozluk_ekrani.dart';
 import 'sureler_ekrani.dart';
 import 'zikirmatik.dart';
 
@@ -64,6 +65,7 @@ class _DahaFazlaState extends State<DahaFazla> {
       ('Cuma hutbesi', 'C', () => launchUrl(Uri.parse(hutbeAdresi), mode: LaunchMode.externalApplication)),
       ('Esmaü’l-Hüsna', '99', () => _ac(const EsmaEkrani())),
       ('Sureler', 'K', () => _ac(const SurelerEkrani())),
+      ('İslami sözlük', 'Sö', () => _ac(const SozlukEkrani())),
       ('Dualar ve tesbihat', 'T', _dualar),
       ('Yakın camiler', 'Y', () => _ac(const CamiHaritasi())),
       ('Zikirmatik', 'Z', () => _ac(const Zikirmatik())),

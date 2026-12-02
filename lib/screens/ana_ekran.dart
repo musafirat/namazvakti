@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/cami.dart' show mesafe;
+import '../core/gunluk.dart';
 import '../core/icerik.dart';
 import '../core/models.dart';
 import '../core/schedule.dart';
@@ -14,6 +15,8 @@ import '../ui/parcalar.dart';
 import '../ui/tema.dart';
 import 'ozel_gun_ekrani.dart';
 import 'seyahat_ekrani.dart';
+import 'sozluk_ekrani.dart';
+import 'yemek_ekrani.dart';
 
 class AnaEkran extends StatefulWidget {
   const AnaEkran({super.key, required this.store});
@@ -27,6 +30,8 @@ class _AnaEkranState extends State<AnaEkran> with WidgetsBindingObserver {
   late Timer _timer;
   DateTime _now = DateTime.now();
   Icerik? _icerik;
+  Sozluk? _sozluk;
+  Yemekler? _yemekler;
   bool _senkron = false;
 
   Store get s => widget.store;
@@ -39,6 +44,8 @@ class _AnaEkranState extends State<AnaEkran> with WidgetsBindingObserver {
       setState(() => _now = DateTime.now());
     });
     Senkron.icerik().then((i) => setState(() => _icerik = i));
+    Sozluk.yukle().then((x) => setState(() => _sozluk = x));
+    Yemekler.yukle().then((x) => setState(() => _yemekler = x));
     _yenile();
   }
 
@@ -76,6 +83,8 @@ class _AnaEkranState extends State<AnaEkran> with WidgetsBindingObserver {
     final mevcut = mevcutVakit(gunler, _now);
     final metin = mevcut == null ? null : _icerik?.sec(mevcut.vakit, _now);
     final onceki = s.seyahatOnceki;
+    final kelime = _sozluk?.gunun(_now);
+    final yemek = _yemekler?.gunun(_now);
 
     return Scaffold(
       body: SafeArea(
@@ -199,6 +208,41 @@ class _AnaEkranState extends State<AnaEkran> with WidgetsBindingObserver {
                   ]),
                 ),
               ],
+              if (kelime != null) ...[
+                const SizedBox(height: 12),
+                _GununKarti(
+                  etiket: 'Günün kelimesi',
+                  onTap: () => _ac(const SozlukEkrani()),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(kelime.kelime, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: r.yazi)),
+                    const SizedBox(height: 4),
+                    Text(kelime.anlam, style: TextStyle(fontSize: 14, height: 1.45, color: r.soluk)),
+                  ]),
+                ),
+              ],
+              if (yemek != null) ...[
+                const SizedBox(height: 12),
+                _GununKarti(
+                  etiket: 'Günün yemeği',
+                  onTap: () => _ac(YemekEkrani(yemek: yemek)),
+                  child: Row(children: [
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(color: r.acikYesil, borderRadius: BorderRadius.circular(12)),
+                      child: Icon(Icons.restaurant_outlined, size: 20, color: Theme.of(context).colorScheme.primary),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(yemek.ad, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: r.yazi)),
+                        const SizedBox(height: 2),
+                        Text('${yemek.tur} · Tarifi gör', style: TextStyle(fontSize: 13, color: r.soluk)),
+                      ]),
+                    ),
+                  ]),
+                ),
+              ],
               if (s.sonGuncelleme != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 14),
@@ -211,6 +255,40 @@ class _AnaEkranState extends State<AnaEkran> with WidgetsBindingObserver {
                 ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Ana ekrandaki dokunulabilir günlük kart (günün kelimesi, günün yemeği).
+class _GununKarti extends StatelessWidget {
+  const _GununKarti({required this.etiket, required this.onTap, required this.child});
+  final String etiket;
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.renk;
+    return Material(
+      color: r.kart,
+      borderRadius: BorderRadius.circular(20),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(18, 16, 12, 16),
+          child: Row(children: [
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Etiket(etiket),
+                const SizedBox(height: 8),
+                child,
+              ]),
+            ),
+            Icon(Icons.chevron_right, color: r.soluk),
+          ]),
         ),
       ),
     );
