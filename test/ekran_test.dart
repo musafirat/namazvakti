@@ -13,6 +13,7 @@ import 'package:namaz_vakti/screens/ilk_kurulum.dart';
 import 'package:namaz_vakti/screens/imsakiye.dart';
 import 'package:namaz_vakti/screens/ozel_gun_ekrani.dart';
 import 'package:namaz_vakti/screens/seyahat_ekrani.dart';
+import 'package:namaz_vakti/screens/sozluk_ekrani.dart';
 import 'package:namaz_vakti/screens/takip_ekrani.dart';
 import 'package:namaz_vakti/screens/zikirmatik.dart';
 import 'package:namaz_vakti/services/store.dart';
@@ -76,6 +77,7 @@ void main() {
       'hicri takvim': (s) => HicriTakvim(store: s),
       'dini günler': (s) => DiniGunlerEkrani(store: s),
       'zikirmatik': (s) => const Zikirmatik(),
+      'sözlük': (s) => const SozlukEkrani(),
       'ana ekran': (s) => AnaEkran(store: s),
     };
     for (final e in ekranlar.entries) {

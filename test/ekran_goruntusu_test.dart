@@ -10,6 +10,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:namaz_vakti/screens/hakkinda.dart';
 import 'package:namaz_vakti/screens/sureler_ekrani.dart';
+import 'package:namaz_vakti/core/gunluk.dart';
+import 'package:namaz_vakti/screens/sozluk_ekrani.dart';
+import 'package:namaz_vakti/screens/yemek_ekrani.dart';
 import 'package:namaz_vakti/screens/bildirim_ayarlari.dart';
 import 'package:namaz_vakti/screens/imsakiye.dart';
 import 'package:namaz_vakti/screens/kabuk.dart';
@@ -29,6 +32,8 @@ Future<void> _font(String aile, List<String> dosyalar) async {
   }
   await f.load();
 }
+
+Yemek _yemek() => Yemekler.fromJson(File('assets/yemekler.json').readAsStringSync()).liste.first;
 
 Map<String, dynamic> _sure(int no) => ((jsonDecode(File('assets/sureler.json').readAsStringSync())
         as Map<String, dynamic>)['sureler'] as List)
@@ -105,6 +110,7 @@ void main() {
   final ekranlar = <(String, bool, Widget Function(Store), Future<void> Function(WidgetTester)?)>[
     ('ana_ekran', false, (s) => Kabuk(store: s), null),
     ('ana_ekran_koyu', true, (s) => Kabuk(store: s), null),
+    ('ana_ekran_alt', false, (s) => Kabuk(store: s), (t) => t.drag(find.byType(ListView).first, const Offset(0, -700))),
     ('takip_namaz', false, (s) => Kabuk(store: s), (t) => t.tap(find.text('Takip'))),
     ('takip_kaza', false, (s) => Kabuk(store: s), (t) async {
       await t.tap(find.text('Takip'));
@@ -125,6 +131,8 @@ void main() {
     ('hakkinda', false, (s) => const Hakkinda(), null),
     ('sureler', false, (s) => const SurelerEkrani(), null),
     ('sure_yasin', false, (s) => SureEkrani(sure: _sure(36)), null),
+    ('sozluk', false, (s) => const SozlukEkrani(), null),
+    ('gunun_yemegi', false, (s) => YemekEkrani(yemek: _yemek()), null),
   ];
 
   for (final (ad, koyu, ekran, islem) in ekranlar) {
