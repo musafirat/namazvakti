@@ -5,6 +5,7 @@ import '../core/icerik.dart';
 import '../core/cami.dart' show mesafe;
 import '../core/hicri.dart';
 import '../core/models.dart';
+import '../core/schedule.dart';
 import '../core/takip.dart';
 import 'bildirimler.dart';
 import 'diyanet_api.dart';
@@ -96,8 +97,11 @@ class Senkron {
       },
       ekler: s.ozelGunAktif
           ? const []
-          : nafileHatirlatmalari(
-              now: DateTime.now(), h: HicriHesap.diyanetle(gunler), pztPer: s.nafilePztPer, eyyam: s.eyyamBiz),
+          : [
+              ...nafileHatirlatmalari(
+                  now: DateTime.now(), h: HicriHesap.diyanetle(gunler), pztPer: s.nafilePztPer, eyyam: s.eyyamBiz),
+              if (s.cumaSureleri) ...cumaHatirlatmalari(days: gunler, now: DateTime.now()),
+            ],
     );
     await WidgetServisi.guncelle(gunler, s.konum, tema: s.widgetTema, icerik: ic);
     await SessizServisi.planla(

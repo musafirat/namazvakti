@@ -9,6 +9,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:namaz_vakti/screens/hakkinda.dart';
+import 'package:namaz_vakti/screens/sureler_ekrani.dart';
 import 'package:namaz_vakti/screens/bildirim_ayarlari.dart';
 import 'package:namaz_vakti/screens/imsakiye.dart';
 import 'package:namaz_vakti/screens/kabuk.dart';
@@ -29,10 +30,15 @@ Future<void> _font(String aile, List<String> dosyalar) async {
   await f.load();
 }
 
+Map<String, dynamic> _sure(int no) => ((jsonDecode(File('assets/sureler.json').readAsStringSync())
+        as Map<String, dynamic>)['sureler'] as List)
+    .firstWhere((s) => s['no'] == no) as Map<String, dynamic>;
+
 void main() {
   setUpAll(() async {
     AndroidFlutterLocalNotificationsPlugin.registerWith();
     await _font('Manrope', [for (final w in [400, 500, 600, 700, 800]) 'assets/fonts/Manrope-$w.ttf']);
+    await _font('AmiriQuran', ['assets/fonts/AmiriQuran-Regular.ttf']);
     final flutter = Platform.environment['FLUTTER_ROOT']!;
     await _font('MaterialIcons', ['$flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf']);
   });
@@ -67,7 +73,9 @@ void main() {
       'flutter.sonGuncelleme': now.toIso8601String(),
       'flutter.vakitAyarlari': jsonEncode({
         'imsak': {'mod': 'ezan', 'onceden': 30},
-        'aksam': {'mod': 'ezan', 'onceden': 15},
+        'aksam': {'mod': 'ezan', 'onceden': 15, 'ses': 'android.resource://com.musafirat.namaz_vakti/raw/dergah',
+          'sesAd': 'Dergâh eşiği', 'oncedenMod': 'ezan',
+          'oncedenSes': 'android.resource://com.musafirat.namaz_vakti/raw/bip', 'oncedenSesAd': 'Bip bip'},
         'yatsi': {'mod': 'sessiz', 'onceden': 5},
       }),
       'flutter.ozelGunler': jsonEncode([
@@ -115,6 +123,8 @@ void main() {
     ('imsakiye', false, (s) => Imsakiye(store: s), null),
     ('zikirmatik', true, (s) => const Zikirmatik(), null),
     ('hakkinda', false, (s) => const Hakkinda(), null),
+    ('sureler', false, (s) => const SurelerEkrani(), null),
+    ('sure_yasin', false, (s) => SureEkrani(sure: _sure(36)), null),
   ];
 
   for (final (ad, koyu, ekran, islem) in ekranlar) {

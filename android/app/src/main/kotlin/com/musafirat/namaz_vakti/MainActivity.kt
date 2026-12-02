@@ -122,7 +122,7 @@ class MainActivity : FlutterActivity() {
                 if (it.moveToFirst()) ad = it.getString(0) ?: ad
             }
             val klasor = File(filesDir, "sesler").apply { mkdirs() }
-            klasor.listFiles()?.forEach { it.delete() }
+            // Her vakit ve uyarı ayrı ses kullanabildiği için önceki seçimler silinmez.
             val uzanti = ad.substringAfterLast('.', "mp3").take(5)
             val hedef = File(klasor, "ezan_${System.currentTimeMillis()}.$uzanti")
             contentResolver.openInputStream(kaynak)!!.use { g -> hedef.outputStream().use { g.copyTo(it) } }

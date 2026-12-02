@@ -182,8 +182,12 @@ class Bildirimler {
         body: b.body,
         scheduledDate: tz.TZDateTime.from(b.time, tz.local),
         notificationDetails: NotificationDetails(
-          android: _detay(b.mod, b.body, ezanSesi),
-          iOS: _iosDetay(b.mod, ezanSesi),
+          android: _detay(b.mod, b.body, b.ses ?? (b.onceden ? null : ezanSesi)),
+          // iOS yalnızca uygulamadaki ses dosyasının adını tanır; Android adresleri geçilmez.
+          iOS: _iosDetay(b.mod, switch (b.ses ?? (b.onceden ? null : ezanSesi)) {
+            final x? when !x.contains('://') => x,
+            _ => null,
+          }),
         ),
         androidScheduleMode: mode,
       );

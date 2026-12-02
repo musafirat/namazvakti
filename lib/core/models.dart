@@ -139,21 +139,71 @@ extension UyariModuAd on UyariModu {
 }
 
 class VakitAyari {
-  const VakitAyari({required this.mod, required this.oncedenDk});
+  const VakitAyari({
+    required this.mod,
+    required this.oncedenDk,
+    this.oncedenModKayit,
+    this.ses,
+    this.sesAd,
+    this.oncedenSes,
+    this.oncedenSesAd,
+  });
+
+  /// Vakit girince.
   final UyariModu mod;
 
   /// 0 = önceden uyarı yok.
   final int oncedenDk;
 
+  /// Kaydedilmiş önceden uyarı modu; eski kayıtlarda yoktur.
+  final UyariModu? oncedenModKayit;
+
+  /// Önceden uyarının modu. Eski kayıtlarda yoktur: vakit sessizse sessiz, değilse kısa uyarı.
+  UyariModu get oncedenMod => oncedenModKayit ?? (mod == UyariModu.sessiz ? UyariModu.sessiz : UyariModu.uyari);
+
+  /// Sesli (ezan) modda çalacak sesin adresi ve adı; null ise genel ezan sesi ya da telefonun alarm sesi.
+  final String? ses, sesAd, oncedenSes, oncedenSesAd;
+
   static const oncedenSecenekleri = [0, 5, 10, 15, 30, 45];
 
-  VakitAyari copyWith({UyariModu? mod, int? oncedenDk}) =>
-      VakitAyari(mod: mod ?? this.mod, oncedenDk: oncedenDk ?? this.oncedenDk);
+  VakitAyari copyWith({UyariModu? mod, int? oncedenDk, UyariModu? oncedenMod}) => VakitAyari(
+        mod: mod ?? this.mod,
+        oncedenDk: oncedenDk ?? this.oncedenDk,
+        oncedenModKayit: oncedenMod ?? oncedenModKayit,
+        ses: ses,
+        sesAd: sesAd,
+        oncedenSes: oncedenSes,
+        oncedenSesAd: oncedenSesAd,
+      );
 
-  Map<String, dynamic> toJson() => {'mod': mod.name, 'onceden': oncedenDk};
+  /// [onceden] true ise önceden uyarının sesini, değilse vakit sesini değiştirir.
+  VakitAyari sesli(bool onceden, String? uri, String? ad) => VakitAyari(
+        mod: mod,
+        oncedenDk: oncedenDk,
+        oncedenModKayit: oncedenModKayit,
+        ses: onceden ? ses : uri,
+        sesAd: onceden ? sesAd : ad,
+        oncedenSes: onceden ? uri : oncedenSes,
+        oncedenSesAd: onceden ? ad : oncedenSesAd,
+      );
+
+  Map<String, dynamic> toJson() => {
+        'mod': mod.name,
+        'onceden': oncedenDk,
+        if (oncedenModKayit != null) 'oncedenMod': oncedenModKayit!.name,
+        if (ses != null) 'ses': ses,
+        if (sesAd != null) 'sesAd': sesAd,
+        if (oncedenSes != null) 'oncedenSes': oncedenSes,
+        if (oncedenSesAd != null) 'oncedenSesAd': oncedenSesAd,
+      };
   factory VakitAyari.fromJson(Map<String, dynamic> j) => VakitAyari(
         mod: UyariModu.values.byName(j['mod']),
         oncedenDk: j['onceden'],
+        oncedenModKayit: j['oncedenMod'] == null ? null : UyariModu.values.byName(j['oncedenMod']),
+        ses: j['ses'],
+        sesAd: j['sesAd'],
+        oncedenSes: j['oncedenSes'],
+        oncedenSesAd: j['oncedenSesAd'],
       );
 
   static VakitAyari varsayilan(Vakit v) => v == Vakit.gunes

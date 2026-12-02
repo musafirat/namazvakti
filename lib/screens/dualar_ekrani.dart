@@ -13,7 +13,7 @@ class DualarEkrani extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Dualar')),
+      appBar: AppBar(title: const Text('Namaz duaları')),
       body: FutureBuilder(
         future: _yukle(),
         builder: (context, snap) {

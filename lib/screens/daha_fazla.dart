@@ -15,6 +15,7 @@ import 'hakkinda.dart';
 import 'hicri_takvim.dart';
 import 'imsakiye.dart';
 import 'seyahat_ekrani.dart';
+import 'sureler_ekrani.dart';
 import 'zikirmatik.dart';
 
 const hutbeAdresi = 'https://dinhizmetleri.diyanet.gov.tr/kategoriler/yayinlarimiz/hutbeler/t%C3%BCrk%C3%A7e';
@@ -41,7 +42,7 @@ class _DahaFazlaState extends State<DahaFazla> {
       builder: (context) => SafeArea(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           ListTile(title: const Text('Namaz sonrası tesbihat'), onTap: () => Navigator.pop(context, 0)),
-          ListTile(title: const Text('Dualar'), onTap: () => Navigator.pop(context, 1)),
+          ListTile(title: const Text('Namaz duaları'), onTap: () => Navigator.pop(context, 1)),
         ]),
       ),
     );
@@ -62,12 +63,12 @@ class _DahaFazlaState extends State<DahaFazla> {
       ('Dini günler', 'D', () => _ac(DiniGunlerEkrani(store: store))),
       ('Cuma hutbesi', 'C', () => launchUrl(Uri.parse(hutbeAdresi), mode: LaunchMode.externalApplication)),
       ('Esmaü’l-Hüsna', '99', () => _ac(const EsmaEkrani())),
+      ('Sureler', 'K', () => _ac(const SurelerEkrani())),
       ('Dualar ve tesbihat', 'T', _dualar),
       ('Yakın camiler', 'Y', () => _ac(const CamiHaritasi())),
       ('Zikirmatik', 'Z', () => _ac(const Zikirmatik())),
       ('Seyahat modu', 'S', () => _ac(SeyahatEkrani(store: store))),
       ('Bildirimler', 'B', () => _ac(BildirimAyarlari(store: store))),
-      ('Temalar', 'T', () => _ac(TemaEkrani(store: store))),
       ('Ayarlar', 'A', () => _ac(AyarlarEkrani(store: store))),
     ];
     return Scaffold(
