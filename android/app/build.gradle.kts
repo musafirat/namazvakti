@@ -30,11 +30,25 @@ android {
         versionName = flutter.versionName
     }
 
+    // Kalıcı imza: GitHub Actions, MIHRABIM_KEYSTORE_BASE64 sırrını dosyaya açıp
+    // yolunu ANDROID_KEYSTORE_PATH ile verir. Her sürüm aynı anahtarla imzalanınca
+    // yeni APK eskisinin üstüne kurulur ve ayarlar korunur.
+    // Anahtar yoksa (yerel derleme) eskisi gibi debug anahtarı kullanılır.
+    val keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+    signingConfigs {
+        if (keystorePath != null) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias = "mihrabim"
+                keyPassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (keystorePath != null) "release" else "debug")
         }
     }
 }
