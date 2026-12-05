@@ -31,6 +31,24 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
+      # Kalıcı imza anahtarı (Settings > Secrets and variables > Actions).
+      # main'den yayınlanan sürümler anahtarsız derlenmez; yoksa her APK farklı
+      # imzalanır ve telefonda eskisini silmeden kurulamaz (ayarlar gider).
+      - name: İmza anahtarını hazırla
+        env:
+          KEYSTORE_BASE64: ${{ secrets.MIHRABIM_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.MIHRABIM_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/mihrabim.jks"
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/mihrabim.jks" >> "$GITHUB_ENV"
+            echo "ANDROID_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          elif [ "${{ github.event_name }}" = push ] && [ "${{ github.ref }}" = refs/heads/main ]; then
+            echo "::error::MIHRABIM_KEYSTORE_BASE64 sırrı tanımlı değil; sürüm yayınlanmadı."
+            exit 1
+          else
+            echo "::warning::İmza anahtarı yok, debug anahtarıyla derleniyor."
+          fi
       - run: >-
           flutter build apk --release
           --build-name 0.1.${{ github.run_number }} --build-number ${{ github.run_number }}
