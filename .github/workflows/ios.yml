@@ -33,3 +33,4 @@ jobs:
         with:
           name: mihrabim-ios-imzasiz
           path: mihrabim-imzasiz.ipa
+          retention-days: 7
