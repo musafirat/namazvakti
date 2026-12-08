@@ -57,6 +57,7 @@ jobs:
         with:
           name: mihrabim-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 7
       # main'e her gönderimde yeni bir sürüm açılır ve APK'ya eklenir.
       # En yenisi her zaman releases/latest adresindedir.
       - name: Sürümü yayınla
